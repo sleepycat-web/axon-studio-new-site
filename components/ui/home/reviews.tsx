@@ -33,7 +33,7 @@ const testimonials = [
     description: "Academic Journal, Australia",
     image: "/assets/logos/opinionlogo.png",
     message:
-      "Dear Axon Studio Team, On behalf of Opinion and Wordsmith Strategy, I extend our sincere appreciation for designing and developing the journal. We value your commitment, technical expertise and attention to the requirements of the project.",
+      "Dear Axon Studio Team, On behalf of Opinion, I extend our sincerest appreciation for designing and developing the journal. We value your commitment, technical expertise and attention to the requirements of the project.",
   },
   {
     name: "Astita Media",
@@ -41,6 +41,13 @@ const testimonials = [
     image: "/assets/logos/astitalogo.png",
     message:
       "The Axon Studio team did a fantastic job with our website. Super easy to work with, quick delivery, and the end result fits our brand perfectly.",
+  },
+  {
+    name: "Wordsmith Strategy Hub",
+    description: "Consultancy & Training, India",
+    image: "/assets/logos/wordsmithlogo.png",
+    message:
+      "Amlan and his team understood our vision for Wordsmith, and the website reflects our identity. It was a pleasure working with Axon, and we give them our best wishes for continued success.",
   },
 
   {
