@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/constants/seo";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import { config } from "@fortawesome/fontawesome-svg-core";
 config.autoAddCss = false;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy | Axon Studio",
   description:
-    "Our privacy policy outlines how Axon Studio collects and uses your information. Understand what data we collect and how it's handled to ensure transparency and trust.",
-  alternates: {
-    canonical: "https://axonstudio.in/privacy",
-  },
-};
+    "Axon Studio's privacy policy explains what information we collect, how we use it, and how we handle your data with transparency and care.",
+  ogDescription:
+    "What information Axon Studio collects, how we use it, and how your data is handled.",
+  path: "/privacy",
+});
 
 export default function PrivacyLayout({
   children,
