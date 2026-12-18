@@ -21,12 +21,13 @@ const testimonials = [
     image: "/assets/logos/clayologo.jpg",
     message:
       "We were able to draw in the right audience and improve our online visibility thanks to Axon Studio's SEO work. Real results, a well-defined plan and seamless execution.",
-  }, {
-    name: "Chai Mine",
-    description: "Cafe Chain, India",
-    image: "/assets/logos/cmlogo.png",
+  },
+  {
+    name: "Blackmont Consulting",
+    description: "Consulting Firm, Global",
+    image: "/assets/logos/blcklogo.png",
     message:
-      "We got connected by fate and good deeds. Amlan has always been in the most understanding position during my journey and helped me in the technicality of my business. Axon Studio👍",
+      "This is the biggest project we have built at Blackmont, and I could not be prouder of the team behind it. A special thank you to Amlan Sarmah and the Axon Studio team for turning our vision into a platform students all over the world can now use.",
   },
   {
     name: "Opinion: International Journal of Business Management",
@@ -34,6 +35,13 @@ const testimonials = [
     image: "/assets/logos/opinionlogo.png",
     message:
       "Dear Axon Studio Team, On behalf of Opinion, I extend our sincerest appreciation for designing and developing the journal. We value your commitment, technical expertise and attention to the requirements of the project.",
+  },
+  {
+    name: "Chai Mine",
+    description: "Cafe Chain, India",
+    image: "/assets/logos/cmlogo.png",
+    message:
+      "We got connected by fate and good deeds. Amlan has always been in the most understanding position during my journey and helped me in the technicality of my business. Axon Studio👍",
   },
   {
     name: "Astita Media",
@@ -47,7 +55,7 @@ const testimonials = [
     description: "Consultancy & Training, India",
     image: "/assets/logos/wordsmithlogo.png",
     message:
-      "Amlan and his team understood our vision for Wordsmith, and the website reflects our identity. It was a pleasure working with Axon, and we give them our best wishes for continued success.",
+      "Amlan and his team understood our vision for Wordsmith, and the website reflects our identity. It was a pleasure working with Axon, and we wish them continued success.",
   },
 
   {
