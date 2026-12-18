@@ -5,7 +5,7 @@ export const COMPANY_METRICS = {
   ordersProcessed: "32.5K",
   reservationsProcessed: "13.3K",
   usersManaged: "12.2K",
-  industriesServed: "8",
+  industriesServed: "10",
   clientsWorldwide: "11",
   countriesServed: "10",
 };
