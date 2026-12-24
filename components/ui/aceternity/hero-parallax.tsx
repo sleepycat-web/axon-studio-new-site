@@ -217,9 +217,9 @@ export const products = [
       "/assets/screenshots/tpss.png",
   },
   {
-    title: "Andromeda",
+    title: "Ask Insights",
     link: "",
-    thumbnail: "/assets/screenshots/andromeda.jpg",
+    thumbnail: "/assets/screenshots/askinsights.png",
   },
   {
     title: "Astita Media",

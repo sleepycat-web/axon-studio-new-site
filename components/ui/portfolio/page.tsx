@@ -395,10 +395,10 @@ const showcaseItems = [
     category: "Agency Landing Page"
   },
   {
-    title: "Andromeda",
-    src: "/assets/screenshots/andromeda.jpg",
+    title: "Ask Insights",
+    src: "/assets/screenshots/askinsightsss.png",
     isFiveFour: false,
-    category: "Design Portfolio"
+    category: "HR & OB Consultancy"
   },
   {
     title: "DocBox",
