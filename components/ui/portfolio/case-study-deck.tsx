@@ -33,7 +33,7 @@ export default function CaseStudyDeck({ slides }: { slides: CaseStudySlide[] }) 
         }
       }}
       aria-label="Case study slides. Use left and right arrow keys to navigate."
-      className="mt-8 relative rounded-2xl overflow-hidden glass-card"
+      className="mt-3 sm:mt-8 relative rounded-2xl overflow-hidden glass-card"
     >
       {/* Progress segments */}
       <div className="relative z-20 flex gap-1.5 px-4 sm:px-8 pt-5">

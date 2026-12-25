@@ -464,9 +464,10 @@ const showcaseItems = [
 const SHOWCASE_SIZES = "(min-width: 1360px) 1280px, 100vw";
 const THUMB_SIZES = "112px";
 
-const websitePoints = [
-  "High-converting business websites and lead systems aligned with sales objectives",
-  "SEO-aligned architecture for long-term organic visibility",
+/** `more` is the end of the sentence, left out on phones */
+const websitePoints: { text: string; more?: string }[] = [
+  { text: "High-converting business websites and lead systems", more: " aligned with sales objectives" },
+  { text: "SEO-aligned architecture for long-term organic visibility" },
 ];
 
 const WebShowcase = () => {
@@ -901,7 +902,7 @@ export default function PortfolioPage() {
 
       <Capabilities />
 
-      <section id="work" ref={workRef} className="scroll-mt-8 bg-neutral-925 py-24 text-white sm:py-32">
+      <section id="work" ref={workRef} className="scroll-mt-8 bg-neutral-925 py-12 text-white sm:py-32">
         <div className="site-container">
           <h2 className="display-lg">Software projects</h2>
           <div className="mt-12 flex flex-col gap-16 sm:mt-16 lg:gap-24">
@@ -924,13 +925,16 @@ export default function PortfolioPage() {
         </div>
       </section>
 
-      <section id="websites" className="scroll-mt-8 py-24 sm:py-32">
+      <section id="websites" className="scroll-mt-8 py-12 sm:py-32">
         <div className="site-container">
           <h2 className="display-lg">Websites</h2>
           <div className="mt-8 grid gap-6 sm:mt-12 sm:grid-cols-2">
-            {websitePoints.map((text) => (
+            {websitePoints.map(({ text, more }) => (
               <p key={text} className="text-balance border-t border-white/[0.12] pt-6 text-xl font-medium tracking-[-0.02em] sm:text-2xl">
-                <span className="block max-w-lg"><Unbroken>{text}</Unbroken></span>
+                <span className="block max-w-lg">
+                  <Unbroken>{text}</Unbroken>
+                  {more && <span className="max-sm:hidden">{more}</span>}
+                </span>
               </p>
             ))}
           </div>

@@ -26,7 +26,7 @@ export const outcomes = [
 export default function Cta1() {
   return (
     <section className="bg-accent-500 text-on-accent">
-      <div className="site-container grid gap-12 py-20 sm:py-28 lg:grid-cols-12 lg:items-center lg:gap-16">
+      <div className="site-container grid gap-12 py-12 sm:py-28 lg:grid-cols-12 lg:items-center lg:gap-16">
         <div className="lg:col-span-7">
           <h2 className="text-[56px] font-medium leading-[0.94] tracking-[-0.055em] sm:text-[104px] xl:text-[min(9.4vw,136px)]">
             Book a Call.

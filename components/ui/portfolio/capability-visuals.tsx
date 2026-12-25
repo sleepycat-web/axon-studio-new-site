@@ -57,9 +57,10 @@ export function Rise({ i, className, children }: { i: number; className?: string
 
 const hairline = "border-white/[0.1]";
 /* Revenue for the year in thousands. Both sides add up to the same total */
-type Flow = { name: string; amount: number };
+/** `short` is the name used on phones, where the drawing needs the width */
+type Flow = { name: string; amount: number; short?: string };
 const channels: Flow[] = [
-  { name: "Direct sales", amount: 986 },
+  { name: "Direct sales", short: "Direct", amount: 986 },
   { name: "Online", amount: 612 },
   { name: "Partners", amount: 418 },
   { name: "Renewals", amount: 238 },
@@ -97,7 +98,16 @@ const shade = [0.26, 0.2, 0.15, 0.11];
 
 const FlowLabel = ({ band, end }: { band: Band; end?: boolean }) => (
   <span className={`absolute -translate-y-1/2 whitespace-nowrap ${end ? "left-0" : "right-0 text-right"}`} style={{ top: `${band.middle}%` }}>
-    <span className="block text-neutral-400">{band.name}</span>
+    <span className="block text-neutral-400">
+      {band.short ? (
+        <>
+          <span className="sm:hidden">{band.short}</span>
+          <span className="max-sm:hidden">{band.name}</span>
+        </>
+      ) : (
+        band.name
+      )}
+    </span>
     <span className="block text-sm font-medium tabular-nums sm:text-base sm:leading-5">{money(band.amount)}</span>
   </span>
 );
@@ -120,8 +130,9 @@ export function RevenueVisual() {
           </span>
         </div>
 
-        <div className="mb-3 mt-9 flex min-h-0 flex-1 gap-3 sm:mb-4 sm:mt-11 sm:gap-4">
-          <div className="relative w-[72px] shrink-0 sm:w-[84px]">
+        {/* On phones the drawing reaches further left and right than the figures above it */}
+        <div className="-mx-2 mb-3 mt-9 flex min-h-0 flex-1 gap-2 sm:mx-0 sm:mb-4 sm:mt-11 sm:gap-4">
+          <div className="relative w-[54px] shrink-0 sm:w-[84px]">
             {flowsIn.map(({ from }) => <FlowLabel key={from.name} band={from} />)}
           </div>
           <div className="relative min-w-0 flex-1">
@@ -152,7 +163,7 @@ export function RevenueVisual() {
               </Rise>
             </span>
           </div>
-          <div className="relative w-14 shrink-0 sm:w-[60px]">
+          <div className="relative w-[50px] shrink-0 sm:w-[60px]">
             {flowsOut.map(({ to }) => <FlowLabel key={to.name} band={to} end />)}
           </div>
         </div>

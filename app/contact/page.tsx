@@ -41,7 +41,7 @@ export default function ContactPage() {
     <div className="bg-neutral-950">
       <Navbar />
       <section className="text-white">
-        <div className="site-container grid gap-12 pb-16 pt-32 sm:pb-24 sm:pt-36 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-10 lg:pt-40">
+        <div className="site-container grid gap-12 pb-8 pt-32 sm:pb-24 sm:pt-36 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-10 lg:pt-40">
           <div className="lg:col-span-5">
             <h1 className="display-lg">Book a Call</h1>
             <p className="mt-6 max-w-md text-lg leading-7 text-neutral-300 sm:text-xl sm:leading-[30px]">

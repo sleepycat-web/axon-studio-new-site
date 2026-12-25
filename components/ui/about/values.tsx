@@ -25,7 +25,7 @@ const values = [
 
 export default function Values() {
   return (
-    <section className="border-t border-white/[0.12] py-24 text-white sm:py-32">
+    <section className="border-t border-white/[0.12] py-12 text-white sm:py-32">
       <div className="site-container">
         <h2 className="display-lg">What we stand for</h2>
         <dl className="mt-12 border-b border-white/[0.12] sm:mt-16">

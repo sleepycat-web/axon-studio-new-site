@@ -101,13 +101,13 @@ const testimonials: Testimonial[] = [
 
 const Reviews = () => {
   return (
-    <section id="testimonials" className="scroll-mt-8 bg-neutral-925 py-24 text-white sm:py-32">
+    <section id="testimonials" className="scroll-mt-8 bg-neutral-925 py-12 text-white sm:py-32">
       <div className="site-container">
         <h2 className="display-lg">In our clients&apos; words</h2>
         <ul className="mt-12 grid gap-4 sm:mt-16 md:grid-cols-2">
           {testimonials.map((testimonial) => (
             <li key={testimonial.name}>
-              <figure className="flex h-full flex-col justify-between gap-8 rounded-2xl border border-white/[0.08] bg-neutral-875 p-6 sm:p-8">
+              <figure className="flex h-full flex-col justify-between gap-8 rounded-2xl border border-white/[0.08] bg-neutral-875 p-5 sm:p-8">
                 {testimonial.message ? (
                   <blockquote className="text-lg leading-7 text-neutral-200">
                     <p>&ldquo;{testimonial.message}&rdquo;</p>
@@ -125,7 +125,7 @@ const Reviews = () => {
                   />
                   <div className="min-w-0">
                     <div className="text-base font-medium leading-6 text-white">{testimonial.name}</div>
-                    <div className="text-sm leading-5 text-neutral-400">{testimonial.description}</div>
+                    <div className="text-[length:min(3.2vw,14px)] leading-5 text-neutral-400 sm:text-sm">{testimonial.description}</div>
                   </div>
                 </figcaption>
               </figure>

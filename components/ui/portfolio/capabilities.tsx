@@ -58,7 +58,7 @@ const capabilities = [
 /** Each row plays its drawing once, as it scrolls into view */
 export default function Capabilities() {
   return (
-    <section className="py-24 sm:py-32">
+    <section className="py-12 sm:py-32">
       <div className="site-container">
         <h2 className="display-lg">What we can build for you</h2>
         <div className="mt-12 flex flex-col gap-16 sm:mt-16 lg:gap-6">

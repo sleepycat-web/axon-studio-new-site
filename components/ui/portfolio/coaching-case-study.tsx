@@ -56,7 +56,7 @@ export const coachingSlides: CaseStudySlide[] = [
     content: (
       <div className="flex flex-col items-start justify-center h-full">
         <SlideKicker>Coaching</SlideKicker>
-        <h3 className="mt-5 sm:mt-4 max-w-5xl text-balance text-3xl font-medium leading-[1.04] tracking-[-0.035em] sm:text-6xl">
+        <h3 className="mt-5 sm:mt-4 max-w-5xl text-balance text-[length:min(6vw,30px)] font-medium leading-[1.08] tracking-[-0.035em] sm:text-6xl">
           Turning a doctor&apos;s expertise into{" "}
           <span className="text-accent-400">booked discovery calls</span>
         </h3>

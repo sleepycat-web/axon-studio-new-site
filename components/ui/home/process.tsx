@@ -29,7 +29,7 @@ const steps = [
 /** The case studies come right after this section on every page that uses it */
 export default function Process() {
   return (
-    <section className="bg-neutral-925 py-24 text-white sm:py-32">
+    <section className="bg-neutral-925 py-12 text-white sm:py-32">
       <div className="site-container">
         {/* On desktop the steps climb like stairs, and the heading sits in the space above the low ones */}
         <div className="relative">

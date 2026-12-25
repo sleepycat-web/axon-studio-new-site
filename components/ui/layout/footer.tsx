@@ -49,7 +49,7 @@ const Footer: React.FC = () => {
 
   return (
     <footer className="border-t border-white/[0.12]">
-      <div className="site-container pt-16 sm:pt-20">
+      <div className="site-container pt-12 sm:pt-20">
         <div className="grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-[1.7fr_0.8fr_0.8fr_1.5fr] lg:gap-x-12">
           <div className="col-span-2 lg:col-span-1">
             <Logo />

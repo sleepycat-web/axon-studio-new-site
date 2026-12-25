@@ -60,7 +60,7 @@ const Faq = () => {
     setOpened((ids) => (ids.includes(id) ? ids.filter((i) => i !== id) : [...ids, id]));
 
   return (
-    <section id="faq" className="scroll-mt-8 py-24 text-white sm:py-32">
+    <section id="faq" className="scroll-mt-8 py-12 text-white sm:py-32">
       <div className="site-container grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:sticky lg:top-32 lg:col-span-5">
           <h2 className="text-4xl font-medium leading-[1.05] tracking-[-0.03em] sm:text-6xl">

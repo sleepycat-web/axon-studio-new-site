@@ -59,34 +59,35 @@ export default function CaseStudiesSection() {
   };
 
   return (
-    <section id="case-study" ref={sectionRef} className="relative scroll-mt-8 py-24 sm:py-32">
+    <section id="case-study" ref={sectionRef} className="relative scroll-mt-8 py-12 sm:py-32">
       {/* Lets a link to the tab that is already open scroll here too, when the address does not change */}
       <span id={`case-study-${active}`} aria-hidden="true" className="absolute left-0 top-0 scroll-mt-8" />
       <div className="site-container">
         <h2 className="display-lg text-white">What changed for our clients</h2>
         <p className="mt-4 text-xl font-medium text-accent-400 sm:text-2xl">{tabs.length} case studies</p>
 
-        {/* Each tab carries its own result, so all four can be compared before opening one */}
-        <div className="mt-10 grid gap-x-4 gap-y-6 sm:mt-14 md:grid-cols-2 xl:grid-cols-4 xl:gap-x-5">
+        {/* Four tabs in a row on phones. From tablet up each tab also carries its own result,
+            so all four can be compared before opening one */}
+        <div className="mt-6 grid grid-cols-4 gap-x-2 sm:mt-14 sm:grid-cols-1 sm:gap-x-4 sm:gap-y-6 md:grid-cols-2 xl:grid-cols-4 xl:gap-x-5">
           {tabs.map((t) => (
             <button
               key={t.key}
               type="button"
               onClick={() => openTab(t.key)}
               aria-pressed={active === t.key}
-              className={`group flex flex-col items-start justify-start border-t-[3px] pt-4 text-left transition-colors duration-300 ${
+              className={`group flex flex-col items-start justify-start border-t-[3px] pt-3 text-left transition-colors duration-300 max-sm:pb-3 sm:pt-4 ${
                 active === t.key ? "border-accent-400" : "border-white/10 hover:border-white/40"
               }`}
             >
               <span
-                className={`text-xl font-medium tracking-[-0.02em] transition-colors duration-300 sm:text-2xl ${
+                className={`text-[13px] font-medium tracking-[-0.02em] transition-colors duration-300 min-[360px]:text-[15px] sm:text-2xl ${
                   active === t.key ? "text-white" : "text-neutral-400 group-hover:text-white"
                 }`}
               >
                 {t.label}
               </span>
               <span
-                className={`mt-2 text-base leading-6 transition-colors duration-300 xl:text-sm xl:leading-6 min-[1400px]:text-[15px] ${
+                className={`mt-2 text-base leading-6 transition-colors duration-300 max-sm:hidden xl:text-sm xl:leading-6 min-[1400px]:text-[15px] ${
                   active === t.key ? "text-neutral-300" : "text-neutral-500"
                 }`}
               >

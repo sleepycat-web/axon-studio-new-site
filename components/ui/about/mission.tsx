@@ -17,9 +17,9 @@ export default function Mission() {
   return (
     <>
       <section className="text-white">
-        <div className="site-container grid gap-10 pb-16 pt-32 sm:pb-24 sm:pt-36 lg:grid-cols-[1.4fr_1fr] lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-12 lg:gap-y-0 lg:pt-32">
+        <div className="site-container grid gap-10 pb-8 pt-32 sm:pb-24 sm:pt-36 lg:grid-cols-[1.4fr_1fr] lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-12 lg:gap-y-0 lg:pt-32">
           <div className="lg:col-start-1 lg:row-start-2">
-            <h1 className="text-balance text-[42px] font-medium leading-none tracking-[-0.045em] sm:text-[min(8.6vw,72px)] lg:text-[min(4.4vw,64px)]">
+            <h1 className="text-balance text-[length:calc((100vw-32px)/11.3)] font-medium leading-[1.08] tracking-[-0.045em] sm:text-[min(8.6vw,72px)] sm:leading-none lg:text-[min(4.4vw,64px)]">
               {title.map((l, i) => (
                 <React.Fragment key={l}>
                   <span className="line-mask"><span style={{ animationDelay: `${i * 90}ms` }}>{l}</span></span>{" "}
@@ -52,7 +52,7 @@ export default function Mission() {
           </dl>
         </div>
       </section>
-      <section className="py-24 text-white sm:py-32">
+      <section className="py-12 text-white sm:py-32">
         <div className="site-container">
           <h2 className="display-lg">Our mission</h2>
           <p className="mt-6 text-lg leading-7 text-neutral-300 sm:text-xl sm:leading-8">

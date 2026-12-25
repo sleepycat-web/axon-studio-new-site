@@ -9,16 +9,19 @@ export default function Reveal({
   children,
   className,
   delay = 0,
+  stillOnPhones = false,
 }: {
   children: React.ReactNode;
   className?: string;
   delay?: number;
+  stillOnPhones?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = ref.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (stillOnPhones && window.matchMedia("(max-width: 639px)").matches) return;
     if (el.getBoundingClientRect().top < window.innerHeight) return;
 
     const animation = el.animate(
@@ -42,7 +45,7 @@ export default function Reveal({
       observer.disconnect();
       animation.cancel();
     };
-  }, [delay]);
+  }, [delay, stillOnPhones]);
 
   return (
     <div ref={ref} className={className}>

@@ -18,12 +18,13 @@ type Project = {
 const wide = "(min-width: 1024px) 66vw, 100vw";
 const narrow = "(min-width: 1024px) 50vw, 100vw";
 
+/** Phones show only the projects without max-sm:hidden */
 const projects: Project[] = [
   {
     name: "Clayo AI",
     href: "https://www.clayo.ai/",
     src: "/assets/websites/clayo.webp",
-    span: "lg:col-span-8",
+    span: "max-sm:hidden lg:col-span-8",
     frame: "aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-[600px] bg-neutral-900",
     image: "object-cover object-top",
     sizes: wide,
@@ -41,7 +42,7 @@ const projects: Project[] = [
     name: "TablePro",
     href: "https://tablepro.axonstudio.in/",
     src: "/assets/websites/tablepro-card.webp",
-    span: "lg:col-span-5",
+    span: "max-sm:hidden lg:col-span-5",
     frame: "aspect-[5/4] bg-neutral-950",
     image: "object-cover object-top",
     sizes: narrow,
@@ -50,7 +51,7 @@ const projects: Project[] = [
     name: "Restaurant management platform",
     href: "#case-study-hospitality",
     src: "/assets/projects/tablepro/admin-panel.webp",
-    span: "lg:col-span-7 lg:flex lg:flex-col",
+    span: "max-sm:-order-1 lg:col-span-7 lg:flex lg:flex-col",
     frame: "aspect-[4/3] lg:aspect-auto lg:flex-1 bg-neutral-950",
     image: "object-cover object-left-top",
     sizes: wide,
@@ -59,7 +60,7 @@ const projects: Project[] = [
     name: "Chai Mine",
     href: "https://chaimine.com/",
     src: "/assets/websites/chai-mine.webp",
-    span: "lg:col-span-7",
+    span: "max-sm:hidden lg:col-span-7",
     frame: "aspect-video bg-neutral-950",
     image: "object-cover object-top",
     sizes: wide,
@@ -138,7 +139,7 @@ const CardTitle = ({ name, href, src }: Project) => {
 
 export default function Work() {
   return (
-    <section className="bg-neutral-925 py-24 text-white sm:py-32">
+    <section className="bg-neutral-925 py-12 text-white sm:py-32">
       <div className="site-container">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <h2 className="display-lg">Featured projects</h2>

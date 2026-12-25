@@ -50,7 +50,7 @@ const services = [
 
 const Services: React.FC = () => {
   return (
-    <section className="py-24 sm:py-32">
+    <section className="py-12 sm:py-32">
       <div className="site-container">
         <h2 className="display-lg text-white">What we build</h2>
 

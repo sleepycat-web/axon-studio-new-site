@@ -297,6 +297,14 @@ button:not(:disabled),
   letter-spacing: -0.04em;
 }
 
+/* The hero headline keeps to two lines on phones */
+@media (max-width: 639px) {
+  .display-xl {
+    font-size: calc((100vw - 32px) / 9.9);
+    line-height: 1.04;
+  }
+}
+
 /* Hero entrance: each headline line rises out of its own mask, once */
 .line-mask {
   display: block;

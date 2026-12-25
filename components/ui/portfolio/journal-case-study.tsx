@@ -32,7 +32,7 @@ export const journalSlides: CaseStudySlide[] = [
     content: (
       <div className="flex flex-col items-start justify-center h-full">
         <SlideKicker>Education</SlideKicker>
-        <h3 className="mt-5 sm:mt-4 max-w-5xl text-balance text-3xl font-medium leading-[1.04] tracking-[-0.035em] sm:text-6xl">
+        <h3 className="mt-5 sm:mt-4 max-w-5xl text-balance text-[length:min(6vw,30px)] font-medium leading-[1.08] tracking-[-0.035em] sm:text-6xl">
           An end-to-end <span className="text-accent-400">management system</span> for an
           international business journal
         </h3>

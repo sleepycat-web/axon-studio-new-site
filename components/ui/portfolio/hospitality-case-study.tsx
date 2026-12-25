@@ -173,10 +173,10 @@ export const hospitalitySlides: CaseStudySlide[] = [
     content: (
       <div className="flex flex-col items-start justify-center h-full">
         <SlideKicker>Hospitality</SlideKicker>
-        <h3 className="mt-5 sm:mt-4 max-w-5xl text-balance text-3xl font-medium leading-[1.04] tracking-[-0.035em] sm:text-6xl">
-          How we helped our client
-          <br />
-         manage <span className="text-accent-400">19,600+</span> bookings
+        <h3 className="mt-5 sm:mt-4 max-w-5xl text-balance text-[length:min(6vw,30px)] font-medium leading-[1.08] tracking-[-0.035em] sm:text-6xl">
+          How we helped our client{" "}
+          <br className="max-sm:hidden" />
+          manage <span className="text-accent-400">19,600+</span> bookings
         </h3>
         <p className="mt-5 sm:mt-4 max-w-xl text-base sm:text-lg text-neutral-400 leading-relaxed">
           From manual chaos to fully systemised operations, where customers self-order

@@ -166,7 +166,7 @@ export const consultingSlides: CaseStudySlide[] = [
     content: (
       <div className="flex flex-col items-start justify-center h-full">
         <SlideKicker>Consulting</SlideKicker>
-        <h3 className="mt-5 sm:mt-4 max-w-5xl text-balance text-3xl font-medium leading-[1.04] tracking-[-0.035em] sm:text-6xl">
+        <h3 className="mt-5 sm:mt-4 max-w-5xl text-balance text-[length:min(6vw,30px)] font-medium leading-[1.08] tracking-[-0.035em] sm:text-6xl">
           One training standard across{" "}
           <span className="text-accent-400">24 branches</span> in{" "}
           <span className="text-accent-400">11 countries</span>

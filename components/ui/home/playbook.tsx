@@ -5,7 +5,7 @@ import Reveal from "../reveal";
 
 export default function Playbook() {
   return (
-    <section id="playbook" className="scroll-mt-16 pb-24 sm:pb-32">
+    <section id="playbook" className="scroll-mt-16 pb-12 sm:pb-32">
       <div className="site-container">
         <div className="grid overflow-hidden rounded-3xl border border-white/[0.12] bg-neutral-900 text-white lg:grid-cols-12">
           <div className="flex flex-col items-start p-6 sm:p-12 lg:col-span-7 lg:p-16">
@@ -20,8 +20,8 @@ export default function Playbook() {
             </Link>
           </div>
           <div className="relative min-h-[340px] sm:min-h-[460px] lg:col-span-5" aria-hidden="true">
-            <Reveal className="absolute left-1/2 top-4 w-[280px] -translate-x-1/2 sm:w-[380px] lg:left-4 lg:top-16 lg:w-[350px] xl:w-[400px] min-[1440px]:w-[440px] lg:translate-x-0">
-              <div className="flex aspect-[3/4] rotate-[4deg] flex-col rounded-md bg-neutral-200 p-7 text-neutral-950 shadow-[0_32px_64px_rgba(0,0,0,0.28)] sm:p-10">
+            <Reveal stillOnPhones className="absolute left-1/2 top-4 w-[280px] -translate-x-1/2 sm:w-[380px] lg:left-4 lg:top-16 lg:w-[350px] xl:w-[400px] min-[1440px]:w-[440px] lg:translate-x-0">
+              <div className="flex aspect-[3/4] rotate-[4deg] flex-col rounded-md bg-neutral-200 p-7 text-neutral-950 sm:shadow-[0_32px_64px_rgba(0,0,0,0.28)] sm:p-10">
                 <p className="text-[54px] font-medium leading-[0.92] tracking-[-0.055em] sm:text-[72px] lg:text-[64px] xl:text-[76px] min-[1440px]:text-[84px]">SOP to Software</p>
                 <p className="mt-6 text-balance text-base font-medium leading-[1.35] tracking-[-0.01em] sm:mt-8 sm:text-[22px]">
                   What every service business should demand before building software

@@ -23,7 +23,7 @@ const halves = [
 export default function PortfolioHero() {
   return (
     <section className="text-white">
-      <div className="site-container pb-16 pt-24 sm:pb-24 sm:pt-28">
+      <div className="site-container pb-8 pt-24 sm:pb-24 sm:pt-28">
         <h1 className="sr-only">Software that runs businesses. Websites that grow them.</h1>
         <div className="grid gap-3 lg:grid-cols-[1.2fr_1fr] lg:gap-4">
           {halves.map((half, i) => (
