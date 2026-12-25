@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 import Script from "next/script";
+import { OG_IMAGE, OG_IMAGE_ALT } from "@/constants/seo";
 export const metadata: Metadata = {
   title: "Axon Studio | Custom Software Solutions for Businesses",
   description:
-    "Axon Studio builds software platforms, automation and high-converting websites that help growing businesses standardise operations and scale.",
+    "Axon Studio builds custom software, AI automation and web platforms designed around your SOPs and how your team actually works.",
   authors: [{ name: "Axon Studio", url: "https://axonstudio.in/" }],
   alternates: {
     canonical: "https://axonstudio.in/",
@@ -16,15 +17,15 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Axon Studio | Custom Software Solutions for Businesses",
     description:
-      "Software platforms, automation and high-converting websites that help growing businesses scale.",
+      "Custom software, AI automation and web platforms designed around your SOPs and how your team works.",
     url: "https://axonstudio.in/",
     siteName: "Axon Studio",
     images: [
       {
-        url: "https://axonstudio.in/assets/screenshots/ogi.jpg",
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Axon Studio preview image",
+        alt: OG_IMAGE_ALT,
       },
     ],
     locale: "en_US",
@@ -35,8 +36,8 @@ export const metadata: Metadata = {
     creator: "@WebAxon",
     title: "Axon Studio | Custom Software Solutions for Businesses",
     description:
-      "Software platforms, automation and high-converting websites that help growing businesses scale.",
-    images: ["https://axonstudio.in/assets/screenshots/ogi.jpg"],
+      "Custom software, AI automation and web platforms designed around your SOPs and how your team works.",
+    images: [OG_IMAGE],
   },
 };
 
@@ -59,7 +60,7 @@ const address = {
 };
 
 const description =
-  "Axon Studio builds custom software, automation, and high-converting websites that help growing businesses standardise operations and scale. Headquartered in Siliguri, India, with clients across India, the UK, and the US.";
+  "Axon Studio builds the systems businesses run on: custom software, AI automation and web platforms designed around their SOPs and how their teams work. Headquartered in Siliguri, India, with clients across India, the UK, and the US.";
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -73,11 +74,10 @@ const organizationSchema = {
   logo: {
     "@type": "ImageObject",
     url: "https://axonstudio.in/assets/logos/axon-studio-logo.png",
-    width: "180",
-    height: "60",
+    width: "512",
+    height: "512",
   },
   address,
-  email: "info@axonstudio.in",
   founder: [
     {
       "@type": "Person",
@@ -87,6 +87,9 @@ const organizationSchema = {
     },
   ],
   knowsAbout: [
+    "Custom Software Development",
+    "AI Automation",
+    "Business Process Automation",
     "Web Development",
     "App Development",
     "UI/UX Design",
@@ -99,22 +102,21 @@ const organizationSchema = {
     {
       "@type": "ContactPoint",
       contactType: "Customer Service",
-      email: "info@axonstudio.in",
+      url: "https://axonstudio.in/contact",
       areaServed: "IN",
       availableLanguage: ["English", "Hindi"],
     },
   ],
-  slogan: "Custom software, automation and websites for growing businesses.",
+  slogan: "We build the systems your business runs on",
 };
 
 const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: "Axon Studio",
-  image: ["https://axonstudio.in/assets/screenshots/ogi.jpg"],
+  image: [OG_IMAGE],
   description,
   address,
-  email: "info@axonstudio.in",
   url: "https://axonstudio.in/",
   hasMap: "https://g.page/r/CfEpER7CROrLEBM/",
   openingHoursSpecification: [
@@ -217,8 +219,6 @@ export default function RootLayout({
           gtag('js', new Date());
           gtag('config', 'G-S882N1ZP71');
         `}</Script>
-        {/* global grid texture - sits behind all content */}
-        <div className="fixed inset-0 grid-pattern opacity-30 pointer-events-none -z-m10" />
         {children}
       </body>
     </html>

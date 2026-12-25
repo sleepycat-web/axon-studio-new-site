@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/constants/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact Axon Studio | Start a Project",
+  title: "Contact Axon Studio | Tell Us What's Slowing You Down",
   description:
-    "Book a free call with Axon Studio to scope your custom software, automation or website project. Get a clear plan, timeline and estimate.",
+    "Book a free 30-minute call. You get a full operations audit, a systems plan, an itemised estimate and our SOP to Software playbook.",
   ogDescription:
-    "Book a call to scope your custom software, automation or website project.",
+    "A full operations audit, a systems plan, an itemised estimate and our SOP to Software playbook.",
   path: "/contact",
 });
 

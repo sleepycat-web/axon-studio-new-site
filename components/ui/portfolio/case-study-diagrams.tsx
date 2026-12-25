@@ -5,32 +5,34 @@ const DiagramStyles = () => (
   <style>{`.cs-diagram text { font-family: inherit; fill: #f5f5f5; }
 .cs-diagram .col text { font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; fill: #a3a3a3; text-anchor: middle; }
 .cs-diagram .t { font-size: 12.5px; font-weight: 500; fill: #f5f5f5; text-anchor: middle; }
-.cs-diagram .tk { fill: #ff0055; font-weight: 600; }
+.cs-diagram .tk { fill: rgb(var(--diagram)); font-weight: 600; }
 .cs-diagram .tb { font-weight: 600; }
 .cs-diagram .tm { fill: #a3a3a3; }
 .cs-diagram .tw { fill: #0a0a0a; font-weight: 600; }
 .cs-diagram .tl { font-size: 11.5px; fill: #a3a3a3; }
-.cs-diagram .nd { fill: #0a0a0a; stroke: #262626; stroke-width: 1.2; }
-.cs-diagram .k { fill: rgba(255,0,85,0.12); stroke: #ff0055; stroke-width: 1.4; }
-.cs-diagram .lt { fill: #0a0a0a; stroke: #a3a3a3; stroke-width: 1; stroke-dasharray: 4 4; }
+.cs-diagram .nd { fill: #0a0a0a; stroke: rgb(var(--diagram) / 0.3); stroke-width: 1.2; }
+.cs-diagram .k { fill: rgb(var(--diagram) / 0.12); stroke: rgb(var(--diagram)); stroke-width: 1.4; }
+.cs-diagram .lt { fill: #0a0a0a; stroke: rgb(var(--diagram) / 0.6); stroke-width: 1; stroke-dasharray: 4 4; }
 .cs-diagram .dk { fill: #f5f5f5; }
-.cs-diagram .rv, .cs-diagram .bar { fill: #ff0055; }
+.cs-diagram .rv, .cs-diagram .bar { fill: rgb(var(--diagram)); }
 .cs-diagram .faded { opacity: 0.4; }
-.cs-diagram .e { fill: none; stroke: #a3a3a3; stroke-width: 1.1; opacity: 0.75; }
+.cs-diagram .e { fill: none; stroke: rgb(var(--diagram) / 0.6); stroke-width: 1.1; opacity: 0.75; }
 .cs-diagram .e.d { stroke-dasharray: 4 4; }
 .cs-diagram .e.m { stroke-dasharray: 4 4; opacity: 0.35; }
-.cs-diagram .e.a { stroke: #ff0055; stroke-width: 1.6; opacity: 1; }
+.cs-diagram .e.a { stroke: rgb(var(--diagram)); stroke-width: 1.6; opacity: 1; }
 .cs-diagram .e.loop { stroke-dasharray: 6 5; }
-.cs-diagram .ah { fill: #a3a3a3; }
-.cs-diagram .aha { fill: #ff0055; }
+.cs-diagram .ah { fill: rgb(var(--diagram) / 0.6); }
+.cs-diagram .aha { fill: rgb(var(--diagram)); }
 .cs-diagram .sub { font-size: 11px; fill: #a3a3a3; }
-.cs-diagram .box { fill: #0a0a0a; stroke: #262626; }
-.cs-diagram .box.accent { stroke: #ff0055; }
-.cs-diagram .flow { stroke: #a3a3a3; stroke-width: 1.4; fill: none; }
-.cs-diagram .flow.accent { stroke: #ff0055; }
+.cs-diagram .box { fill: #0a0a0a; stroke: rgb(var(--diagram) / 0.3); }
+.cs-diagram .box.accent { stroke: rgb(var(--diagram)); }
+.cs-diagram .box.soft { stroke: rgb(var(--diagram) / 0.6); }
+.cs-diagram .soft-text { fill: rgb(var(--diagram) / 0.85); }
+.cs-diagram .flow { stroke: rgb(var(--diagram) / 0.6); stroke-width: 1.4; fill: none; }
+.cs-diagram .flow.accent { stroke: rgb(var(--diagram)); }
 .cs-diagram .flow.dash { stroke-dasharray: 5 4; }
 .cs-diagram .lbl { fill: #a3a3a3; font-size: 11px; letter-spacing: 1.5px; }
-.cs-diagram .accent-text { fill: #ff0055; }`}</style>
+.cs-diagram .accent-text { fill: rgb(var(--diagram)); }`}</style>
 );
 
 const Frame = ({ className = "", children }: { className?: string; children: React.ReactNode }) => (
@@ -132,10 +134,10 @@ export const JournalSystemDiagram = ({ className = "" }: { className?: string })
     <svg className="w-full h-auto block" viewBox="0 0 1000 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Journal system: four roles on one platform running a five-stage editorial workflow that publishes to the journal website">
 <defs>
 <marker id="oj-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-<path d="M1 1 L9 5 L1 9" fill="none" stroke="#a3a3a3" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+<path d="M1 1 L9 5 L1 9" fill="none" stroke="rgb(var(--diagram) / 0.6)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
 </marker>
 <marker id="oj-ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-<path d="M1 1 L9 5 L1 9" fill="none" stroke="#ff0055" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+<path d="M1 1 L9 5 L1 9" fill="none" stroke="rgb(var(--diagram))" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
 </marker>
 </defs>
 <text x="20" y="24" className="lbl">ROLES</text>
@@ -159,12 +161,12 @@ export const JournalSystemDiagram = ({ className = "" }: { className?: string })
 <text x="500" y="170" textAnchor="middle" fontSize="16" className="accent-text">Journal Management Platform</text>
 <text x="500" y="190" textAnchor="middle" className="sub" fill="#a3a3a3">
 Set up for the journal: roles, review process, email templates and branding</text>
-<path className="flow accent" d="M174 208 L174 250" markerEnd="url(#oj-ara)" />
+<path className="flow accent" d="M100 208 L100 250" markerEnd="url(#oj-ara)" />
 <path className="flow accent" d="M300 208 L300 250" markerEnd="url(#oj-ara)" />
 <path className="flow accent" d="M500 208 L500 250" markerEnd="url(#oj-ara)" />
 <path className="flow accent" d="M700 208 L700 250" markerEnd="url(#oj-ara)" />
 <path className="flow accent" d="M900 208 L900 250" markerEnd="url(#oj-ara)" />
-<text x="20" y="242" className="lbl">WORKFLOW</text>
+<text x="114" y="242" className="lbl">WORKFLOW</text>
 <rect className="box" x="20" y="254" width="160" height="70" rx="10" strokeWidth="1" />
 <text x="100" y="282" textAnchor="middle" fontSize="15">Submission</text>
 <text x="100" y="302" textAnchor="middle" className="sub" fill="#a3a3a3">Online, with tracking</text>
@@ -188,8 +190,8 @@ Set up for the journal: roles, review process, email templates and branding</tex
 <text x="200" y="366" textAnchor="middle" className="sub" fill="#a3a3a3">Revisions</text>
 <path className="flow accent" d="M900 324 L900 396" markerEnd="url(#oj-ara)" />
 <text x="20" y="392" className="lbl">PUBLIC SITE</text>
-<rect className="box" x="20" y="400" width="960" height="56" rx="10" strokeWidth="1" />
-<text x="500" y="424" textAnchor="middle" fontSize="15">Journal website</text>
+<rect className="box soft" x="20" y="400" width="960" height="56" rx="10" strokeWidth="1.4" />
+<text x="500" y="424" textAnchor="middle" fontSize="15" className="soft-text">Journal website</text>
 <text x="500" y="443" textAnchor="middle" className="sub" fill="#a3a3a3">
 Current issue, archive, article pages, author guidelines
 </text>
@@ -207,44 +209,44 @@ aria-label="Eight-stage editorial process with a payment gate before copyediting
 >
 <defs>
 <marker id="pf-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-<path d="M1 1 L9 5 L1 9" fill="none" stroke="#a3a3a3" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+<path d="M1 1 L9 5 L1 9" fill="none" stroke="rgb(var(--diagram) / 0.6)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
 </marker>
 <marker id="pf-ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-<path d="M1 1 L9 5 L1 9" fill="none" stroke="#ff0055" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+<path d="M1 1 L9 5 L1 9" fill="none" stroke="rgb(var(--diagram))" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
 </marker>
 </defs>
 <text x="20" y="22" className="lbl">EDITORIAL PROCESS</text>
 <rect className="box" x="20" y="34" width="215" height="66" rx="10" strokeWidth="1" />
 <text x="127" y="62" textAnchor="middle" fontSize="15">1. Submission</text>
 <text x="127" y="82" textAnchor="middle" className="sub" fill="#a3a3a3">Author submits online</text>
-<rect className="box" x="262" y="34" width="215" height="66" rx="10" strokeWidth="1" />
-<text x="369" y="62" textAnchor="middle" fontSize="15">2. Screening</text>
-<text x="369" y="82" textAnchor="middle" className="sub" fill="#a3a3a3">Scope, originality, ethics</text>
-<rect className="box" x="523" y="34" width="215" height="66" rx="10" strokeWidth="1" />
-<text x="630" y="62" textAnchor="middle" fontSize="15">3. Peer review</text>
-<text x="630" y="82" textAnchor="middle" className="sub" fill="#a3a3a3">Double-anonymous</text>
+<rect className="box" x="268" y="34" width="215" height="66" rx="10" strokeWidth="1" />
+<text x="375" y="62" textAnchor="middle" fontSize="15">2. Screening</text>
+<text x="375" y="82" textAnchor="middle" className="sub" fill="#a3a3a3">Scope, originality, ethics</text>
+<rect className="box" x="517" y="34" width="215" height="66" rx="10" strokeWidth="1" />
+<text x="624" y="62" textAnchor="middle" fontSize="15">3. Peer review</text>
+<text x="624" y="82" textAnchor="middle" className="sub" fill="#a3a3a3">Double-anonymous</text>
 <rect className="box" x="765" y="34" width="215" height="66" rx="10" strokeWidth="1" />
 <text x="872" y="62" textAnchor="middle" fontSize="15">4. Revision</text>
 <text x="872" y="82" textAnchor="middle" className="sub" fill="#a3a3a3">One or more rounds</text>
-<path className="flow" d="M235 67 L258 67" markerEnd="url(#pf-ar)" />
-<path className="flow" d="M477 67 L519 67" markerEnd="url(#pf-ar)" />
-<path className="flow" d="M738 67 L761 67" markerEnd="url(#pf-ar)" />
+<path className="flow" d="M235 67 L264 67" markerEnd="url(#pf-ar)" />
+<path className="flow" d="M483 67 L513 67" markerEnd="url(#pf-ar)" />
+<path className="flow" d="M732 67 L761 67" markerEnd="url(#pf-ar)" />
 <path className="flow" d="M872 100 L872 134 L127 134 L127 160" markerEnd="url(#pf-ar)" />
 <rect className="box" x="20" y="164" width="215" height="66" rx="10" strokeWidth="1" />
 <text x="127" y="192" textAnchor="middle" fontSize="15">5. Acceptance</text>
 <text x="127" y="212" textAnchor="middle" className="sub" fill="#a3a3a3">Editor decides on reviews</text>
-<rect className="box accent" x="262" y="164" width="215" height="66" rx="10" strokeWidth="1.4" />
-<text x="369" y="192" textAnchor="middle" fontSize="15" className="accent-text">Payment gate</text>
-<text x="369" y="212" textAnchor="middle" className="sub" fill="#a3a3a3">Fee confirmed before publishing</text>
-<rect className="box" x="523" y="164" width="215" height="66" rx="10" strokeWidth="1" />
-<text x="630" y="192" textAnchor="middle" fontSize="15">6. Copyedit + typeset</text>
-<text x="630" y="212" textAnchor="middle" className="sub" fill="#a3a3a3">Author approves the proof</text>
+<rect className="box accent" x="268" y="164" width="215" height="66" rx="10" strokeWidth="1.4" />
+<text x="375" y="192" textAnchor="middle" fontSize="15" className="accent-text">Payment gate</text>
+<text x="375" y="212" textAnchor="middle" className="sub" fill="#a3a3a3">Fee confirmed before publishing</text>
+<rect className="box" x="517" y="164" width="215" height="66" rx="10" strokeWidth="1" />
+<text x="624" y="192" textAnchor="middle" fontSize="15">6. Copyedit + typeset</text>
+<text x="624" y="212" textAnchor="middle" className="sub" fill="#a3a3a3">Author approves the proof</text>
 <rect className="box" x="765" y="164" width="215" height="66" rx="10" strokeWidth="1" />
 <text x="872" y="192" textAnchor="middle" fontSize="15">7. Publication</text>
 <text x="872" y="212" textAnchor="middle" className="sub" fill="#a3a3a3">Assigned to an issue</text>
-<path className="flow accent" d="M235 197 L258 197" markerEnd="url(#pf-ara)" />
-<path className="flow accent" d="M477 197 L519 197" markerEnd="url(#pf-ara)" />
-<path className="flow" d="M738 197 L761 197" markerEnd="url(#pf-ar)" />
+<path className="flow accent" d="M235 197 L264 197" markerEnd="url(#pf-ara)" />
+<path className="flow accent" d="M483 197 L513 197" markerEnd="url(#pf-ara)" />
+<path className="flow" d="M732 197 L761 197" markerEnd="url(#pf-ar)" />
 <path className="flow accent" d="M872 230 L872 262" markerEnd="url(#pf-ara)" />
 <rect className="box accent" x="20" y="266" width="960" height="46" rx="10" strokeWidth="1.4" />
 <text x="500" y="294" textAnchor="middle" fontSize="15" className="accent-text">

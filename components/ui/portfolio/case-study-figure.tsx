@@ -51,13 +51,16 @@ const Lightbox = ({
   );
 };
 
-/* ── Clickable diagram, opens larger in a lightbox ── */
+/* ── Clickable diagram, opens larger in a lightbox ──
+   On phones it keeps the readable phoneWidth and scrolls sideways */
 export const ClickableDiagram = ({
   render,
   maxWidth = "max-w-5xl",
+  phoneWidth = "max-sm:w-[900px]",
 }: {
   render: (className?: string) => React.ReactNode;
   maxWidth?: string;
+  phoneWidth?: string;
 }) => {
   const [open, setOpen] = useState(false);
   return (
@@ -67,7 +70,7 @@ export const ClickableDiagram = ({
       </div>
       {open && (
         <Lightbox onClose={() => setOpen(false)} maxWidth={maxWidth}>
-          {render()}
+          {render(phoneWidth)}
         </Lightbox>
       )}
     </>
@@ -77,7 +80,7 @@ export const ClickableDiagram = ({
 export type Shot = { src: string; label: string };
 
 /* ── Gallery lightbox for screenshots, same as the hospitality case study ── */
-const ShotLightbox = ({
+export const ShotLightbox = ({
   images,
   initialIndex,
   onClose,
@@ -90,12 +93,14 @@ const ShotLightbox = ({
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
+      // Listens before the slides do, so the arrow keys change the picture and not the slide behind it
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") e.stopPropagation();
       if (e.key === "Escape") onClose();
       else if (e.key === "ArrowRight") setIdx((i) => (i + 1) % images.length);
       else if (e.key === "ArrowLeft") setIdx((i) => (i - 1 + images.length) % images.length);
     };
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
+    window.addEventListener("keydown", handleKey, true);
+    return () => window.removeEventListener("keydown", handleKey, true);
   }, [images.length, onClose]);
 
   return createPortal(
@@ -151,9 +156,11 @@ const ShotLightbox = ({
           </>
         )}
 
-        <div className="absolute top-6 left-6 px-4 py-1.5 rounded-full bg-black/60 backdrop-blur-sm border border-white/10 text-sm text-white/80 font-medium z-10">
-          {idx + 1} / {images.length}
-        </div>
+        {images.length > 1 && (
+          <div className="absolute top-6 left-6 px-4 py-1.5 rounded-full bg-black/60 backdrop-blur-sm border border-white/10 text-sm text-white/80 font-medium z-10">
+            {idx + 1} / {images.length}
+          </div>
+        )}
       </div>
 
       <div className="absolute bottom-6 left-0 right-0 flex justify-center pointer-events-none z-10">
@@ -173,18 +180,20 @@ export const ClickableShot = ({
   allShots,
   aspect,
   sizes,
+  className = "",
 }: {
   shot: Shot;
   index: number;
   allShots: Shot[];
   aspect: string;
   sizes: string;
+  className?: string;
 }) => {
   const [open, setOpen] = useState(false);
   return (
     <>
       <div
-        className="flex flex-col gap-2 cursor-pointer group/shot"
+        className={`flex flex-col gap-2 cursor-pointer group/shot ${className}`}
         onClick={(e) => {
           e.stopPropagation();
           setOpen(true);

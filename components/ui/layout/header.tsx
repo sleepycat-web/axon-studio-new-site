@@ -1,138 +1,106 @@
 "use client";
-import React, { useState } from "react";
-import {
-  motion,
-  AnimatePresence,
-  useScroll,
-  useMotionValueEvent,
-} from "framer-motion";
-import { cn } from "../../../utils/cn";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
+import Logo from "@/components/ui/logo";
+import { cn } from "../../../utils/cn";
 
-export const FloatingNav = ({
-  navItems,
-  className,
-}: {
-  navItems: {
-    name: string;
-    link: string;
-    icon?: JSX.Element;
-  }[];
-  className?: string;
-}) => {
-  const { scrollYProgress, scrollY } = useScroll();
+const navItems = [
+  { name: "Home", link: "/" },
+  { name: "About", link: "/about" },
+  { name: "Portfolio", link: "/portfolio" },
+  { name: "Contact", link: "/contact" },
+];
 
-  const [visible, setVisible] = useState(true);
+const Divider = () => <span aria-hidden="true" className="hidden h-5 w-px bg-white/[0.14] md:block" />;
 
-  useMotionValueEvent(scrollYProgress, "change", (current) => {
-    // Check if current is not undefined and is a number
-    if (typeof current === "number") {
-      let direction = current! - scrollYProgress.getPrevious()!;
+/** Floating pill that slides away while scrolling down and comes back on the way up */
+export default function Header() {
+  const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const last = useRef(0);
+  const pathname = usePathname();
 
-      // Always show the navbar when at or very near the top of the page.
-      // This completely fixes the iOS Safari rubber-band effect where bouncing back
-      // from negative scroll positions was falsely interpreted as a "scroll down"
-      if (scrollY.get() < 50) {
-        setVisible(true);
-      } else {
-        if (direction < 0) {
-          setVisible(true);
-        } else {
-          setVisible(false);
-        }
-      }
-    }
-  });
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      // Always shown near the top, so the bounce at the top of iOS pages never hides it
+      if (y < 50) setHidden(false);
+      else if (Math.abs(y - last.current) > 6) setHidden(y > last.current);
+      last.current = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        initial={{
-          opacity: 1,
-          y: -100,
-        }}
-        animate={{
-          y: visible ? 0 : -100,
-          opacity: visible ? 1 : 0,
-        }}
-        transition={{
-          duration: 0.2,
-        }}
-        className={cn(
-          "flex max-w-fit fixed top-10 inset-x-0 mx-auto z-[5000] items-center justify-center",
-          className
-        )}
-      >
-        {/* floating panel with blurred/light background like other page elements */}
-        <div className=" flex items-center justify-center gap-2 rounded-full border  px-2 py-1.5 shadow-lg shadow-black/10 backdrop-blur-md border-white/10 bg-neutral-950">
-          {/* Nav items container */}
-          <div className="flex items-center gap-1">
-            {navItems.map((navItem: any, idx: number) => (
+    <header
+      onFocus={() => setHidden(false)}
+      onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
+      className={cn(
+        "pointer-events-none fixed inset-x-0 top-4 z-[5000] px-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:top-6",
+        hidden && !open && "-translate-y-28"
+      )}
+    >
+      <div className="pointer-events-auto mx-auto max-w-md rounded-[28px] border border-white/[0.12] bg-neutral-925/90 shadow-[0_8px_32px_rgba(0,0,0,0.5)] backdrop-blur-md md:w-fit md:max-w-none">
+        <div className="flex h-[54px] items-center justify-between gap-2 pl-5 pr-1.5 max-[359px]:pl-4 md:gap-3">
+          <Link href="/" onClick={() => setOpen(false)} className="flex h-10 items-center rounded-full md:pr-1">
+            <Logo />
+          </Link>
+          <Divider />
+          <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+            {navItems.map((item) => (
               <Link
-                key={`link-${idx}`}
-                href={navItem.link}
-                target={navItem.name === "SaaS" ? "_blank" : undefined}
-                rel={navItem.name === "SaaS" ? "noopener" : undefined}
+                key={item.link}
+                href={item.link}
+                aria-current={pathname === item.link ? "page" : undefined}
                 className={cn(
-                  "relative flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium transition-colors",
-                  navItem.name === "Contact" ? "hidden sm:flex" : "",
-                  "text-neutral-300 hover:bg-white/10 hover:text-white"
+                  "flex h-10 items-center rounded-full px-4 text-[15px] font-medium transition-colors hover:bg-white/10 hover:text-white",
+                  pathname === item.link ? "bg-white/[0.12] text-white" : "text-neutral-400"
                 )}
               >
-                {navItem.icon && (
-                  <span className="block sm:hidden">{navItem.icon}</span>
-                )}
-                {/* always show name so mobile users can see links */}
-                <span className="block">{navItem.name}</span>
+                {item.name}
               </Link>
             ))}
+          </nav>
+          <div className="flex items-center">
+            <Link
+              href="/contact"
+              className="btn-premium inline-flex h-10 items-center whitespace-nowrap !rounded-full px-5 text-[15px] max-[359px]:px-3.5 max-[359px]:text-sm"
+            >
+              Book a Call
+            </Link>
+            <button
+              type="button"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen(!open)}
+              className="ml-1 flex h-10 w-10 items-center max-[359px]:ml-0 justify-center rounded-full text-white md:hidden"
+            >
+              {open ? <X size={20} strokeWidth={1.5} /> : <Menu size={20} strokeWidth={1.5} />}
+            </button>
           </div>
-
-          {/* Divider */}
-          <div className="h-5 w-px bg-neutral-200 dark:bg-white/10" />
-
-          {/* CTA / premium button */}
-          <Link
-            href="/contact"
-            className="btn-premium inline-flex items-center justify-center rounded-full px-5 py-2 text-sm font-semibold text-white ml-2"
-          >
-            <span className="hidden sm:inline">Get Started</span>
-            <span className="sm:hidden">Contact</span>
-          </Link>
         </div>
-      </motion.div>
-    </AnimatePresence>
-  );
-};
 
-export default function Header() {
-  const navItems = [
-    {
-      name: "Home",
-      link: "/",
-    },
-    {
-      name: "About",
-      link: "/about",
-    },
-    {
-      name: "Portfolio",
-      link: "/portfolio",
-    },
-    {
-      name: "Contact",
-      link: "/contact",
-    },
-    // example of external SaaS link if needed in future
-    // {
-    //   name: "SaaS",
-    //   link: "https://launch.axonstudio.in/",
-    // },
-  ];
-
-  return (
-    <div className="relative w-full">
-      <FloatingNav navItems={navItems} />
-    </div>
+        <nav id="mobile-menu" aria-label="Mobile" hidden={!open} className="border-t border-white/[0.12] p-2 md:hidden">
+          {navItems.map((item) => (
+            <Link
+              key={item.link}
+              href={item.link}
+              aria-current={pathname === item.link ? "page" : undefined}
+              onClick={() => setOpen(false)}
+              className={cn(
+                "flex h-12 items-center rounded-[20px] px-4 text-lg font-medium",
+                pathname === item.link ? "bg-white/[0.08] text-white" : "text-neutral-400"
+              )}
+            >
+              {item.name}
+            </Link>
+          ))}
+        </nav>
+      </div>
+    </header>
   );
 }

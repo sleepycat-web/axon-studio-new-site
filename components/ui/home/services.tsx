@@ -1,137 +1,84 @@
-"use client";
-import { ArrowRight } from "lucide-react";
 import React from "react";
-import Link from "next/link";
-// Define the type for the services
 import Image from "next/image";
-import { COMPANY_METRICS } from "@/constants/metrics";
+import AgentsPreview from "./agents-preview";
+import DashboardPreview from "./dashboard-preview";
 
-const iconMap: { [key: string]: JSX.Element } = {
-  "01": (
-    <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0021 18V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v12a2.25 2.25 0 002.25 2.25z" />
-    </svg>
-  ),
-  "02": (
-    <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
-    </svg>
-  ),
-  "03": (
-    <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
-    </svg>
-  ),
-};
-
-type Service = {
-  step: string;
-  name: string;
-  description: string;
-};
-
-const services: Service[] = [
+const services = [
   {
-    step: "01",
-    name: "Custom Software",
+    name: "Custom software",
     description:
       "We build the systems that run your business. Software platforms and internal tools designed around your SOPs, team, and operations.",
+    // The desktop layout at every size, scaled down to fit. The frame outside already has the round corner and the outline
+    visual: (
+      <div className="w-[227.3%] origin-top-left scale-[0.44] sm:w-[153.9%] sm:scale-[0.65] lg:w-[1216px] lg:scale-75 [&>div]:rounded-none [&>div]:ring-0">
+        <DashboardPreview full />
+      </div>
+    ),
+    panel: "bg-neutral-875 text-white ring-1 ring-inset ring-white/[0.08]",
+    text: "text-neutral-400",
   },
   {
-    step: "02",
-    name: "AI Automation Systems",
+    name: "AI automation systems",
     description:
-      "We connect your tools and rebuild manual processes into automated workflows, so your team can focus on what  grows the business.",
+      "We connect your tools and rebuild manual processes into automated workflows, so your team can focus on what grows the business.",
+    // Drawn larger and scaled down, so more of the canvas fits
+    visual: (
+      <div className="h-[138.9%] w-[138.9%] origin-top-left scale-[0.72] sm:h-[133.4%] sm:w-[133.4%] sm:scale-75 lg:h-[123.2%] lg:w-[123.2%] lg:scale-[0.812]">
+        <AgentsPreview />
+      </div>
+    ),
+    panel: "bg-neutral-800 text-white ring-1 ring-inset ring-white/[0.08]",
+    text: "text-neutral-400",
   },
   {
-    step: "03",
-    name: "Web Platforms",
+    name: "Web platforms",
     description:
-      "High-converting websites and SEO infrastructure that turn your online presence into a measurable growth channel that drives leads."
+      "Websites and SEO infrastructure that turn your online presence into a measurable growth channel that drives leads.",
+    visual: (
+      <Image
+        src="/assets/websites/clayo.webp"
+        alt="Clayo AI website with a phone showing a screened call"
+        fill
+        sizes="(min-width: 1024px) 60vw, 100vw"
+        className="object-cover object-left-top"
+      />
+    ),
+    panel: "bg-neutral-750 text-white ring-1 ring-inset ring-white/[0.08]",
+    text: "text-neutral-400",
   },
 ];
 
 const Services: React.FC = () => {
   return (
-    <section className="relative">
-      {/* Background decoration */}
-      <div className="absolute inset-0 grid-pattern opacity-50"></div>
+    <section className="py-24 sm:py-32">
+      <div className="site-container">
+        <h2 className="display-lg text-white">What we build</h2>
 
-      {/* Gradient divider above What We Offer */}
-      <div className="section-divider mx-auto max-w-7xl"></div>
-
-      <section className="text-white py-20 sm:py-28 relative">
-        <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-7xl lg:px-8">
-          <div className="flex flex-col gap-16 sm:gap-20">
-            {/* Section header */}
-            <div className="flex flex-col gap-4">
-              <span className="text-sm font-medium uppercase tracking-widest text-accent-400">
-                What We Offer
-              </span>
-              <h2 className="text-3xl font-normal tracking-tight sm:text-4xl lg:text-5xl">
-                Our Services
-              </h2>
-              <p className="max-w-5xl text-neutral-400 text-lg">
-                Premium solutions designed to transform your business operations and accelerate growth.
-              </p>
-            </div>
-
-            {/* Services rows */}
-            <ul className="flex flex-col w-full border-t border-white/10 mt-8">
-              {services.map((service, index) => (
-                <li
-                  key={service.step}
-                  className="group flex flex-col md:flex-row items-start md:items-center justify-between border-b border-white/10 py-10 px-4 md:px-8 hover:bg-white/5 transition-colors cursor-pointer gap-6 md:gap-12"
-                >
-                  <div className="flex items-center gap-6 md:gap-12 w-full md:w-auto">
-                    <span className="text-xl md:text-2xl text-neutral-600 font-medium group-hover:text-accent-primary transition-colors">
-                      {service.step}
-                    </span>
-                    <h3 className="text-2xl md:text-3xl font-medium text-white group-hover:text-accent-300 transition-colors">
-                      {service.name}
-                    </h3>
+        {/* Each panel pins under the header and the next, lighter one slides over it */}
+        <ul className="mt-12 flex flex-col gap-6 sm:mt-16">
+          {services.map((service, i) => (
+            <li
+              key={service.name}
+              className={`overflow-hidden rounded-3xl lg:sticky ${service.panel}`}
+              style={{ top: 96 + i * 24 }}
+            >
+              <div className="grid lg:h-[600px] lg:grid-cols-12">
+                <div className="flex flex-col justify-between gap-6 p-6 sm:p-10 lg:col-span-5 lg:p-12">
+                  <h3 className="text-4xl font-medium leading-[1.02] tracking-[-0.03em] sm:text-6xl">
+                    {service.name}
+                  </h3>
+                  <p className={`max-w-md text-lg leading-7 ${service.text}`}>{service.description}</p>
+                </div>
+                <div className="relative h-[280px] sm:h-[440px] lg:col-span-7 lg:h-auto">
+                  <div className="absolute bottom-0 left-6 right-0 top-2 overflow-hidden rounded-tl-2xl ring-1 ring-white/[0.14] shadow-[0_24px_64px_rgba(0,0,0,0.3)] sm:left-10 lg:left-0 lg:top-12">
+                    {service.visual}
                   </div>
-                  <div className="max-w-xl text-neutral-400 text-base md:text-lg leading-relaxed text-left md:text-right">
-                    {service.description}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* Gradient divider */}
-      <div className="section-divider mx-auto max-w-7xl"></div>
-
-      <section className="py-20 sm:py-28 relative">
-        <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-7xl lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-3 lg:gap-8">
-            <div>
-              <span className="text-sm font-medium uppercase tracking-widest text-accent-400">
-                Who We Are
-              </span>
-              <h2 className="text-white text-3xl font-normal tracking-tight sm:text-4xl mt-4">
-                About Axon Studio
-              </h2>
-            </div>
-            <div className="flex flex-col items-start gap-8 sm:gap-10 lg:col-span-2">
-              <p className="text-neutral-400 text-base sm:text-lg leading-relaxed">
-                Axon Studio is a software development firm focused on building systems that help businesses scale efficiently.
-              </p>
-              <p className="text-neutral-400 text-base sm:text-lg leading-relaxed">Over the last two years we&apos;ve shipped {COMPANY_METRICS.projectsNumeric}+ projects for clients across India, the UK and the US. We learn how your business actually runs, then build the software that runs it better. </p>
-              <Link href="/about">
-                <button className="btn-premium group inline-flex items-center justify-center rounded-full px-6 py-3.5 text-base font-semibold text-white">
-                  <span>Read about us</span>
-                  <span className="ml-2 flex items-center justify-center transition-transform duration-200 group-hover:translate-x-1">
-                    <ArrowRight className="w-4 h-4" />
-                  </span>
-                </button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 };

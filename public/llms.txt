@@ -1,21 +1,245 @@
 # Axon Studio
 
-> Axon Studio is a custom software development agency that helps growing businesses standardise and scale their operations. We engineer the systems each business runs on - custom software, automations, customized ERPs, POS systems, internal tools, web applications, and high-converting marketing sites - built around how the business actually works.
+> Axon Studio is a custom software development agency that helps businesses standardise and scale their operations. We engineer the systems each business runs on - custom software, automations, customized ERPs, POS systems, internal tools, web applications, and high-converting marketing sites - built around how the business actually works.
+
+Axon Studio learns the business before writing the code. We map workflows, document standard operating procedures (SOPs), build software around the way the team already works, then stay to train the team and support the system. We turn broken systems, manual work and tools that do not talk to each other into one system that lets the business grow.
+
+## Company Facts
+
+- **Name**: Axon Studio
+- **What we do**: Custom software, AI automation systems and web platforms
+- **Location**: Sevoke Road, Siliguri - 734001, India
+- **Registration**: Registered with the Ministry of MSME, Government of India
+- **Years in operation**: 3
+- **Email**: info@axonstudio.in
+- **Website**: https://axonstudio.in
+
+## Track Record
+
+- 25+ projects delivered
+- 13 clients worldwide
+- 12 countries served
+- 10 industries served
+- 11,800+ users on our systems
+- 480+ employees onboarded
+- 40,800+ orders processed
+- 19,600+ reservations handled
+- 24 branches running on our systems
+
+## Services
+
+### Custom software
+We build the systems that run a business: software platforms and internal tools designed around its SOPs, team and operations.
+
+### AI automation systems
+We connect existing tools and rebuild manual processes into automated workflows, so teams can focus on what grows the business. This includes AI agents for sales, invoicing and support, and the infrastructure behind them.
+
+### Web platforms
+Websites and SEO infrastructure that turn an online presence into a measurable growth channel that drives leads.
 
 ## Core Capabilities
-- **Revenue Infrastructure Systems**: Custom POS systems, multi-location franchise platforms, online ordering, reservation systems, and sales CRM development.
-- **Operational ERP & Internal Platforms**: Custom-built administrative interfaces, role-based access control dashboards, logistics management, inventory tracking, and procurement portals.
-- **Automation & Integrations**: API design, payment reconciliation systems, automated scheduling (e.g. WhatsApp/SMS notifications), and cloud workflow automation.
-- **Web Development & SEO**: High-converting websites optimized for performance, clean semantic structure, accessibility (WCAG compliance), and search engine optimization (SEO).
 
-## Featured Projects & Portfolio
-- **Multi-Outlet Restaurant POS & Franchise Control System**: Integrated billing, self-ordering kiosks, centralized reporting, and kitchen coordination (KDS).
-- **Salon Chain Appointment & Workforce Platform**: Workforce scheduler, booking engine, and branch performance tracking.
-- **Manufacturing CRM & Supply Chain Suite**: Automated vendor procurement, supply chain tracking, logistics, and real-time operations reporting.
-- **Diagnostic Centre Booking & Sample Collection App**: Home healthcare technician scheduling, online booking engine, patient portal, and report delivery systems.
+### Revenue Infrastructure Systems
+Structured digital systems that remove operational chaos and unlock predictable revenue growth.
+- Sales, booking and order management
+- Franchise and multi-branch platforms
+- Digital payment infrastructure
+- Reporting and analytics dashboards
+- Custom POS systems, online ordering, reservation systems and sales CRM development
+
+### CRM, ERP and Internal Platforms
+One system for customers, orders, stock and staff, built around how the team works.
+- Custom CRM and sales pipelines
+- ERP for service businesses
+- Multi-branch, role-based access
+- Inventory and supply chain automation
+- Custom administrative interfaces, logistics management and procurement portals
+
+### AI Automation and Infrastructure
+AI agents and the infrastructure behind them, connected to the tools a team already uses.
+- AI agents for sales, invoicing and support
+- AI infrastructure and data pipelines
+- Workflow and process automation
+- API and system integrations
+- Payment reconciliation and automated scheduling, including WhatsApp and SMS notifications
+
+### Web Development and SEO
+- High-converting business websites and lead systems aligned with sales objectives
+- SEO-aligned architecture for long-term organic visibility
+- Performance, clean semantic structure and accessibility (WCAG compliance)
+
+## How We Work
+
+1. **Discovery**: We learn the business, its goals and the challenges to be solved.
+2. **Process mapping**: We document workflows, define SOPs and identify automation opportunities.
+3. **System development**: We build software around those SOPs and critical business operations.
+4. **Deployment**: We implement the system, train the team and ensure adoption.
+
+## What We Stand For
+
+- **Operations first**: Before designing or building anything, we map workflows, document SOPs and find where time and money are being lost.
+- **Built to grow**: Whether volume rises tenfold or a new location opens, the platform expands with the business.
+- **Long-term partnership**: We stay close through deployment, train the team and remain available as the business changes.
+- **Reliability and ownership**: Billing, bookings, inventory and daily operations run on what we build, so we engineer for long-term stability.
+
+## Featured Projects
+
+### Multi-Outlet Restaurant POS & Franchise Control System (TablePro)
+Industry: Restaurant and Hospitality. Live: https://tablepro.axonstudio.in/
+
+Centralized POS and operations system for restaurant franchises covering billing, table flow, kitchen coordination, self-ordering and performance across outlets.
+- Modules: POS terminal, admin console, booking page, kitchen display system (KDS), analytics dashboard, inventory control and self-ordering
+- Unified billing and kitchen operations across outlets
+- Self-ordering kiosks reduced front-of-house dependency
+- Centralized reporting for franchise-level decisions
+
+### Agentic CRM for Sales Teams
+Industry: Sales and Business Development. Details: https://axonstudio.in/portfolio#agentic-crm
+
+AI agents find and qualify companies that fit a target profile, run omnichannel outreach across platforms and log every reply. The team approves each lead and message.
+- Prospecting by industry, region and buying signal
+- Omnichannel outreach and response tracking for every lead
+- AI-drafted messages, approved before sending
+
+### Salon Chain Appointment & Workforce Management
+Industry: Salon and Wellness. Details: https://axonstudio.in/portfolio#salon-booking
+
+End-to-end management platform for salon franchises covering appointments, staff allocation, inventory tracking and customer retention across branches. Includes desktop and mobile apps, customer CRM, memberships and billing.
+- Single dashboard for multi-location franchise control
+- Staff scheduling aligned to appointment load
+- Staff performance and payroll tracking in one system
+
+### Journal Management System
+Industry: Education and Publishing. Live: https://journal.wordsmithstrategyhub.com/
+
+Website and editorial system for Opinion, a peer-reviewed international business journal. Authors submit and pay online, editors run review, and issues are archived.
+- Online submission, peer review and tracking
+- 48 papers in two issues, in one public archive
+- Publication fees by UPI or PayPal, confirmed before publishing
+
+### Software Supply Chain Security & SBOM Platform
+Industry: Cybersecurity and Compliance.
+
+Security platform that lists every software component in a codebase, checks for known vulnerabilities and tracks risk across the software supply chain.
+- SPDX, CycloneDX, cryptographic and AI inventories
+- Vulnerabilities listed with any fix versions
+- Compares scans, scores risk and exports PDFs
+
+### Manufacturing CRM & Supply Chain Suite
+Industry: Manufacturing and Industrial.
+
+CRM and supply chain platform for managing leads, vendor coordination, procurement cycles, inventory movement and order fulfillment.
+- Purchase orders, approvals and vendor alerts
+- Material and product stock, with low-stock flags
+- Reporting across sales, procurement and logistics teams
+
+### Diagnostic Centre Booking & Home Sample Collection App
+Industry: Healthcare and Diagnostics. Details: https://axonstudio.in/portfolio#diagnostic-centre
+
+Booking and payment system for diagnostic centres covering lab tests, home sample collection, digital reports and staff coordination. Includes a customer app, patient records, employee app and staff directory.
+- Online lab test booking with secure payments
+- Field staff update sample collections in real time
+- Lab panel to manage technicians, routes and reports
+
+## Case Studies
+
+### Consulting: one training standard across 24 branches in 11 countries
+Link: https://axonstudio.in/#case-study-consulting
+
+- **Client**: Global consulting firm with 480+ employees and centralized branch operations
+- **Problem**: Training varied by branch, content updates did not scale, and head office could not measure training quality across branches
+- **System**: Unified identity and access management, passwordless sign-in with role-based permissions, programme delivery and assessment tracked end to end, automated onboarding and team assignment, and reporting for team leads, branch managers and head office
+- **Result**: Workforce training run from one platform across Business Development, Human Resources and Consulting
+
+### Hospitality: doubled revenue on one operations platform
+Link: https://axonstudio.in/#case-study-hospitality
+
+- **Client**: Multi-outlet cafe chain with kiosk-based self-service, started at 2 outlets
+- **Problem**: Manual orders and billing, separate platforms for POS, reservations and inventory, poor visibility into daily finances and no central control across outlets
+- **System**: Ordering, reservations, billing and customer feedback in one flow, inventory linked to the menu, daily cash flow and expense tracking, self-ordering from customers' phones and unified control across outlets
+- **Result**: Monthly revenue doubled (April 2025 to January 2026), 58% net margin sustained, 2 new outlets launched in 9 months (2 to 4), 40,800+ orders, 19,600+ reservations and 11,300+ users
+
+### Education: an international journal from submission to publication
+Link: https://axonstudio.in/#case-study-education
+
+- **Client**: Open-access, bi-annual academic journal with double-anonymous review
+- **Problem**: Submissions scattered across inboxes, no live manuscript status, reviews chased by hand, no audit trail and no searchable archive
+- **System**: Online submission with status tracking, reviewer invitations, forms and decisions, role-based dashboards for editors, reviewers and authors, copyediting through to published PDFs, a public website and workflow emails for every stage
+- **Result**: 48 papers published across 2 issues, a 7-member editorial board and indexing in 28 databases including Google Scholar, SSRN and WorldCat
+
+### Coaching: expertise turned into booked discovery calls
+Link: https://axonstudio.in/#case-study-coaching
+
+- **Client**: UK health and performance coaching business founded by a GP and sports doctor, serving ambitious professionals aged 35 to 60
+- **Problem**: Programmes were not packaged into priced offers, there was no single path to a discovery call, and content was posted without a system feeding a funnel
+- **Delivered**: Landing page, newsletter and sales funnel, plus a content plan that turns one long-form video into short clips, carousels, LinkedIn posts and newsletter issues
+- **Result**: A clear route from first visit to discovery call, with a free ebook and newsletter for visitors who are not ready to book
+
+## Websites We Have Built
+
+- [Clayo AI](https://www.clayo.ai/): Conversational AI platform
+- [Chai Mine](https://chaimine.com/): Website for a cafe chain
+- [TablePro](https://tablepro.axonstudio.in/): Restaurant booking system
+- [Blackmont Academy](https://blackmontacademy.com/): Website
+- [Ask Insights](https://askinsights.uk/): HR and organisational behaviour consultancy, United Kingdom
+- [Astita Media](https://astitamedia.com/): Content agency
+- [3 Hour Creator](https://3hcreator.com/): Creative studio
+- [Wordsmith Strategy Hub](https://wordsmithstrategyhub.com/): Consultancy and training
+- [U First Coaching](https://ufirstcoaching.co.uk/): Life coaching, United Kingdom
+- [Opinion](https://journal.wordsmithstrategyhub.com/): Academic journal
+
+## Client Testimonials
+
+- **Clayo AI** (AI call screening, United States): "We were able to draw in the right audience and improve our online visibility thanks to Axon Studio's SEO work. Real results, a well-defined plan and seamless execution."
+- **Blackmont Consulting** (consulting firm, global): "This is the biggest project we have built at Blackmont, and I could not be prouder of the team behind it. A special thank you to Amlan Sarmah and the Axon Studio team for turning our vision into a platform students all over the world can now use."
+- **U First Coaching** (life coaching, United Kingdom): "I had the pleasure of working with Axon Studio to redesign my coaching's landing page. The insights and the client acquisition funnel have been incredibly helpful for me."
+- **Opinion: International Journal of Business Management** (academic journal, Australia): "Dear Axon Studio Team, On behalf of Opinion, I extend our sincerest appreciation for designing and developing the journal. We value your commitment, technical expertise and attention to the requirements of the project."
+- **Chai Mine** (cafe chain, India): "We got connected by fate and good deeds. Amlan has always been in the most understanding position during my journey and helped me in the technicality of my business. Axon Studio👍"
+- **Astita Media** (content agency, India): "The Axon Studio team did a fantastic job with our website. Super easy to work with, quick delivery, and the end result fits our brand perfectly."
+- **Wordsmith Strategy Hub** (consultancy and training, India): "Amlan and his team understood our vision for Wordsmith, and the website reflects our identity. It was a pleasure working with Axon, and we wish them continued success."
+- **3 Hour Creator** (creative studio, India): "I called Amlan just one day before our opening and the very next morning our website is live. No one can match Team Axon's speed!"
+- **Shree Shyam Mobile** (mobile retail franchise, India): "Axon Studio brings your imagination to light with minimal follow ups, they do a great job and are open to further service and developments with no delay thats the best part."
+
+## Frequently Asked Questions
+
+### How long does it take to build a custom system?
+Most projects take 4 to 8 weeks from process mapping to deployment, depending on scope and complexity. After the discovery call we give a clear timeline based on what the business needs.
+
+### Do I own the software once it is built?
+Yes. The software we build is yours, including your code and your data. Most clients keep us on for hosting, support and improvements, by choice.
+
+### Our processes are not documented. Can you still help?
+Yes. That is where most engagements start. We document workflows and define SOPs with you before writing any code.
+
+### Do you only build the software, or help roll it out too?
+Deployment and team training are part of every project. We stay involved through go-live and the weeks after.
+
+### How is pricing structured?
+Pricing depends on the scope of the system. We walk through a clear, itemised estimate during the discovery call, with no hidden costs added later.
+
+### Can the system grow with new branches or franchises?
+Yes. Platforms are built for multi-location and franchise growth, so a new branch means switching on a new outlet.
+
+### Do you offer support after launch?
+Yes. We offer post-launch support and extend or adjust the system as the business evolves.
+
+## Booking a Discovery Call
+
+A 30-minute video call, shown in your time zone. Tell us what you are building or what is slowing you down, and we will tell you how we would fix it.
+
+You walk away with:
+1. **A full operations audit**: the bottlenecks, the workarounds and the reasons behind them
+2. **A systems plan**: the systems to build, the tasks to automate and the tools to keep
+3. **An itemised estimate**: a clear cost for each part of the work
+4. **The SOP to Software playbook**: a 13-page checklist for auditing the systems a business runs on, free to everyone who joins
+
+Book here: https://axonstudio.in/contact or https://calendly.com/axon-studio/meet
 
 ## Contact & Links
-- Homepage: https://axonstudio.in
-- About Us: https://axonstudio.in/about
-- Portfolio: https://axonstudio.in/portfolio
-- Contact: https://axonstudio.in/contact
+
+- [Homepage](https://axonstudio.in): Services, featured projects, case studies, testimonials and FAQs
+- [About Us](https://axonstudio.in/about): Mission, values and company facts
+- [Portfolio](https://axonstudio.in/portfolio): Capabilities, software projects, websites and case studies
+- [Contact](https://axonstudio.in/contact): Book a discovery call
+- [LinkedIn](https://www.linkedin.com/company/the-axon-studio/)
+- [Instagram](https://www.instagram.com/theaxonstudio/)

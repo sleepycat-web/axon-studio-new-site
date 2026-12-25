@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Plus } from "lucide-react";
 
 interface Question {
   id: string;
@@ -52,80 +53,60 @@ const questions: Question[] = [
 ];
 
 const Faq = () => {
-  const [selected, setSelected] = useState<number | null>(null);
+  // Each answer opens on its own, so opening one never closes another and shifts the page
+  const [opened, setOpened] = useState<string[]>([]);
 
-  const toggle = (index: number) => {
-    setSelected(selected === index ? null : index);
-  };
+  const toggle = (id: string) =>
+    setOpened((ids) => (ids.includes(id) ? ids.filter((i) => i !== id) : [...ids, id]));
 
   return (
-    <section id="faq" className="py-20 sm:py-28 text-white relative">
-      <div className="absolute top-0 left-0 right-0 section-divider"></div>
-      
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 mt-12">
-          <div className="grid grid-cols-1 items-start gap-8 md:gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="flex flex-col gap-4 lg:sticky lg:top-8 lg:col-span-4">
-              <span className="text-accent-400 text-xs font-semibold uppercase tracking-widest">
-                FAQ
-              </span>
-              <h2 className="text-white text-3xl font-medium tracking-tight md:text-4xl">
-                Frequently Asked Questions
-              </h2>
-              <div className="text-neutral-400 text-base leading-relaxed md:text-lg">
-                Find answers to common questions about our services and processes.
-              </div>
-            </div>
+    <section id="faq" className="scroll-mt-8 py-24 text-white sm:py-32">
+      <div className="site-container grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:sticky lg:top-32 lg:col-span-5">
+          <h2 className="text-4xl font-medium leading-[1.05] tracking-[-0.03em] sm:text-6xl">
+            Frequently asked questions
+          </h2>
+          <p className="mt-6 max-w-md text-lg leading-7 text-neutral-400">
+            Find answers to common questions about our services and processes.
+          </p>
+        </div>
 
-            <div className="lg:col-span-8">
-              <div className="w-full">
-                {questions.map((faq, index) => (
-                  <div
-                    key={faq.id}
-                    className="border-b border-white/10 px-0 last:border-b-0 group"
+        <div className="border-t border-white/[0.12] lg:col-span-7">
+          {questions.map((faq) => {
+            const open = opened.includes(faq.id);
+            return (
+              <div key={faq.id} className="border-b border-white/[0.12]">
+                <h3>
+                  <button
+                    type="button"
+                    className="group flex w-full items-center justify-between gap-6 py-6 text-left text-lg font-medium leading-7 text-white sm:text-xl"
+                    aria-controls={faq.id}
+                    aria-expanded={open}
+                    onClick={() => toggle(faq.id)}
                   >
-                    <button
-                      type="button"
-                      className="flex items-center w-full py-5 text-left transition focus-visible:outline-none"
-                      aria-controls={faq.id}
-                      onClick={() => toggle(index)}
-                      aria-expanded={selected === index}
-                    >
-                      <div className="flex flex-1 items-center gap-6">
-                        <span className="text-white text-left text-lg font-medium transition-colors group-hover:text-accent-300 md:text-xl">
-                          {faq.title}
-                        </span>
-                      </div>
-                      <div className="text-neutral-500 ml-auto flex h-6 w-6 shrink-0 items-center justify-center transition-transform duration-200 group-hover:text-accent-400">
-                        {selected === index ? (
-                          <svg className="block h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 12H4" />
-                          </svg>
-                        ) : (
-                          <svg className="block h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                          </svg>
-                        )}
-                      </div>
-                    </button>
-                    <div
-                      className="overflow-hidden transition-all duration-300"
-                      id={faq.id}
-                      style={{
-                        maxHeight: selected === index ? "500px" : "0",
-                        opacity: selected === index ? 1 : 0
-                      }}
-                    >
-                      <div className="pb-6 lg:pr-12 max-w-3xl">
-                        <p className="text-neutral-400 text-base leading-relaxed md:text-lg">
-                          {faq.answer}
-                        </p>
-                      </div>
-                    </div>
+                    {faq.title}
+                    <Plus
+                      size={24}
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                      className={`shrink-0 text-neutral-400 transition-[transform,color] duration-300 group-hover:text-white ${open ? "rotate-45" : ""}`}
+                    />
+                  </button>
+                </h3>
+                <div
+                  id={faq.id}
+                  className={`grid transition-[grid-template-rows,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                    open ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="max-w-2xl pb-8 text-lg leading-7 text-neutral-400">{faq.answer}</p>
                   </div>
-                ))}
+                </div>
               </div>
-            </div>
-          </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

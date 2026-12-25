@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import CaseStudyDeck from "@/components/ui/portfolio/case-study-deck";
 import { hospitalitySlides } from "@/components/ui/portfolio/hospitality-case-study";
 import { consultingSlides } from "@/components/ui/portfolio/consulting-case-study";
@@ -11,74 +11,90 @@ const tabs = [
     key: "consulting",
     label: "Consulting",
     slides: consultingSlides,
-    description:
-      "How a consulting firm replaced fragmented, branch-led training with one unified platform spanning 24 branches in 11 countries.",
+    result: "Workforce training for 24 branches in 11 countries, run from one platform.",
   },
   {
     key: "hospitality",
     label: "Hospitality",
     slides: hospitalitySlides,
-    description:
-      "How a multi-outlet cafe chain went from manual operations to a fully systemised platform, and doubled revenue along the way.",
+    result: "Doubled revenue while moving orders, bookings and billing onto one platform.",
+  },
+  {
+    key: "education",
+    label: "Education",
+    slides: journalSlides,
+    result: "An international journal run on one system, from submission to publication.",
   },
   {
     key: "coaching",
     label: "Coaching",
     slides: coachingSlides,
-    description:
-      "How a GP and sports doctor turned expertise into booked discovery calls with a landing page, newsletter and sales funnel.",
-  },
-  {
-    key: "journal",
-    label: "Education",
-    slides: journalSlides,
-    description:
-      "How an international business journal moved off email onto one system that runs every manuscript from submission to publication.",
+    result: "A doctor\u2019s expertise turned into booked discovery calls through a sales funnel.",
   },
 ] as const;
 
 export default function CaseStudiesSection() {
   const [active, setActive] = useState<(typeof tabs)[number]["key"]>("consulting");
   const activeTab = tabs.find((t) => t.key === active)!;
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // A link to #case-study-hospitality opens that tab and scrolls here
+  useEffect(() => {
+    const openFromHash = () => {
+      const tab = tabs.find((t) => window.location.hash === `#case-study-${t.key}`);
+      if (!tab) return;
+      setActive(tab.key);
+      sectionRef.current?.scrollIntoView();
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, []);
+
+  // The address follows the open tab, so it can be copied and shared. It replaces the current history entry,
+  // so the back button still leaves the page instead of stepping through tabs
+  const openTab = (key: (typeof tabs)[number]["key"]) => {
+    setActive(key);
+    window.history.replaceState(null, "", `#case-study-${key}`);
+  };
 
   return (
-    <section id="case-study" className="relative py-24 sm:py-24 overflow-hidden">
-      <div className="absolute top-0 left-0 right-0 section-divider"></div>
+    <section id="case-study" ref={sectionRef} className="relative scroll-mt-8 py-24 sm:py-32">
+      {/* Lets a link to the tab that is already open scroll here too, when the address does not change */}
+      <span id={`case-study-${active}`} aria-hidden="true" className="absolute left-0 top-0 scroll-mt-8" />
+      <div className="site-container">
+        <h2 className="display-lg text-white">What changed for our clients</h2>
+        <p className="mt-4 text-xl font-medium text-accent-400 sm:text-2xl">{tabs.length} case studies</p>
 
-      {/* Background orbs */}
-      <div className="absolute top-1/4 -left-40 w-96 h-96 orb-gradient orb-primary opacity-20"></div>
-      <div className="absolute bottom-1/4 -right-40 w-80 h-80 orb-gradient orb-secondary opacity-20"></div>
-
-      <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-7xl lg:px-8 relative">
-        <div className="flex flex-col gap-4">
-          <span className="text-sm font-medium uppercase tracking-widest text-accent-400">
-            Case Studies
-          </span>
-          <h2 className="text-3xl font-normal tracking-tight sm:text-4xl lg:text-5xl">
-            Real Client Transformations
-          </h2>
-        </div>
-
-        {/* Triggers */}
-        <div className="mt-8 flex flex-wrap gap-2">
+        {/* Each tab carries its own result, so all four can be compared before opening one */}
+        <div className="mt-10 grid gap-x-4 gap-y-6 sm:mt-14 md:grid-cols-2 xl:grid-cols-4 xl:gap-x-5">
           {tabs.map((t) => (
             <button
               key={t.key}
-              onClick={() => setActive(t.key)}
-              className={`rounded-full px-5 py-2.5 text-sm font-medium transition-colors border ${
-                active === t.key
-                  ? "bg-accent-500 border-accent-500 text-white"
-                  : "bg-white/5 border-white/10 text-neutral-300 hover:bg-white/10"
+              type="button"
+              onClick={() => openTab(t.key)}
+              aria-pressed={active === t.key}
+              className={`group flex flex-col items-start justify-start border-t-[3px] pt-4 text-left transition-colors duration-300 ${
+                active === t.key ? "border-accent-400" : "border-white/10 hover:border-white/40"
               }`}
             >
-              {t.label}
+              <span
+                className={`text-xl font-medium tracking-[-0.02em] transition-colors duration-300 sm:text-2xl ${
+                  active === t.key ? "text-white" : "text-neutral-400 group-hover:text-white"
+                }`}
+              >
+                {t.label}
+              </span>
+              <span
+                className={`mt-2 text-base leading-6 transition-colors duration-300 xl:text-sm xl:leading-6 min-[1400px]:text-[15px] ${
+                  active === t.key ? "text-neutral-300" : "text-neutral-500"
+                }`}
+              >
+                {t.result}
+              </span>
             </button>
           ))}
         </div>
-
-        <p className="mt-5 max-w-2xl text-base text-neutral-400 sm:text-lg">
-          {activeTab.description}
-        </p>
 
         <CaseStudyDeck key={activeTab.key} slides={[...activeTab.slides]} />
       </div>

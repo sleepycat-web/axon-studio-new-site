@@ -1,7 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /privacy
-Disallow: /refund
 Disallow: /terms
 
 Sitemap: https://axonstudio.in/sitemap.xml

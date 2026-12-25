@@ -6,7 +6,7 @@ import { ArrowLeft } from "lucide-react";
 export default function Page() {
   return (
     <div className="bg-neutral-950 text-white">
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-start">
+      <div className="site-container py-6 flex items-center justify-start">
         <Link 
           href="/" 
           className="inline-flex items-center justify-center p-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-neutral-400 hover:text-white transition-all duration-200"
@@ -82,8 +82,7 @@ export default function Page() {
             We make no warranties or guarantees regarding the results of our
             services. We will use reasonable efforts to provide our services in
             a professional and timely manner, but we do not guarantee that our
-            services will meet your expectations or requirements. Please refer
-            to our refund policy for information on refunds for our services.
+            services will meet your expectations or requirements.
           </p>
           <p className="mb-6">
             In no event will we be liable for any indirect, consequential, or
@@ -123,8 +122,8 @@ export default function Page() {
           </h2>
           <p className="mb-4">
             If you have any questions or concerns about the Terms and Conditions
-            or our services, please contact us at{" "}
-            <a href="mailto:info@axonstudio.in">info@axonstudio.in</a>
+            or our services, please reach us through{" "}
+            <Link href="/contact" className="underline underline-offset-4">our contact page</Link>
           </p>
         </div>
       </div>

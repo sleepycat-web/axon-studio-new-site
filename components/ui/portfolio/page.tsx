@@ -1,8 +1,8 @@
 "use client";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import Unbroken from "@/components/ui/unbroken";
 import React, { useRef, useState, useEffect } from "react";
 import { createPortal } from "react-dom";
-import Link from "next/link";
 import Image from "next/image";
 import Navbar from "@/components/ui/layout/header";
 import Footer from "@/components/ui/layout/footer";
@@ -10,11 +10,11 @@ import Cta1 from "@/components/ui/cta/cta1";
 import Reviews from "@/components/ui/home/reviews";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { COMPANY_METRICS } from "@/constants/metrics";
 import Process from "@/components/ui/home/process";
+import PortfolioHero from "@/components/ui/portfolio/portfolio-hero";
+import Capabilities from "@/components/ui/portfolio/capabilities";
+import ProjectResults from "@/components/ui/portfolio/project-results";
 import CaseStudiesSection from "@/components/ui/portfolio/case-studies-section";
-
-import { BackgroundBeamsWithCollision } from "@/components/ui/aceternity/background-beams";
 
 const ProjectPlaceholderSVG = ({ title }: { title: string }) => {
   return (
@@ -41,7 +41,50 @@ const ProjectPlaceholderSVG = ({ title }: { title: string }) => {
   );
 };
 
-const ProjectGallery = ({ title, images, previewImage }: { title: string; images?: string[]; previewImage?: string }) => {
+const GALLERY_SIZES = "(min-width: 1024px) 58vw, 100vw";
+
+/** Gallery titles, by picture. Add a line here for every new gallery picture */
+const IMAGE_TITLES: Record<string, string> = {
+  "/assets/projects/tablepro/admin-panel.webp": "Admin Console",
+  "/assets/projects/tablepro/pos.webp": "POS Terminal",
+  "/assets/projects/tablepro/booking.webp": "Booking Page",
+  "/assets/projects/tablepro/kitchen-display.webp": "Kitchen Display System (KDS)",
+  "/assets/projects/tablepro/analytics.webp": "Aggregated Analytics Dashboard",
+  "/assets/projects/tablepro/inventory.webp": "Inventory Control",
+  "/assets/projects/agentic-crm/workflow.webp": "AI Agent Workflow",
+  "/assets/projects/agentic-crm/leads.webp": "Lead Management",
+  "/assets/projects/agentic-crm/outreach.webp": "Outreach Approval",
+  "/assets/projects/agentic-crm/engagement.webp": "Engagement Tracking",
+  "/assets/projects/salon/appointments.webp": "Appointments",
+  "/assets/projects/salon/customers.webp": "Customer CRM",
+  "/assets/projects/salon/memberships.webp": "Memberships",
+  "/assets/projects/salon/billing.webp": "Billing",
+  "/assets/projects/salon/inventory.webp": "Inventory",
+  "/assets/projects/salon/phones.webp": "Mobile App",
+  "/assets/projects/salon/desktop-and-phone.webp": "Desktop and Mobile App",
+  "/assets/projects/journal/home.webp": "Journal Homepage",
+  "/assets/projects/journal/editor-dashboard.webp": "Editor Dashboard",
+  "/assets/projects/journal/editor-review.webp": "Peer Review Workflow",
+  "/assets/projects/journal/special-issue.webp": "Special Issue Contents",
+  "/assets/projects/journal/article.webp": "Article Page",
+  "/assets/projects/journal/system-chart.webp": "System Architecture",
+  "/assets/projects/journal/process-chart.webp": "From Submission to Archive",
+  "/assets/projects/sbom/components.webp": "Software Inventory (SBOM)",
+  "/assets/projects/sbom/vulnerabilities.webp": "Vulnerability Register",
+  "/assets/projects/sbom/compare.webp": "Scan Comparison",
+  "/assets/projects/sbom/cryptography.webp": "Cryptography Inventory (CBOM)",
+  "/assets/projects/sbom/trend.webp": "Vulnerability Trend & Risk Score",
+  "/assets/projects/manufacturing/crm.webp": "Sales CRM",
+  "/assets/projects/manufacturing/vendors.webp": "Supplier & Procurement Portal",
+  "/assets/projects/manufacturing/inventory.webp": "Inventory Management",
+  "/assets/projects/manufacturing/logistics.webp": "Logistics & Dispatch",
+  "/assets/projects/diagnostics/customer-app.webp": "Customer App",
+  "/assets/projects/diagnostics/patient-records.webp": "Patient Records",
+  "/assets/projects/diagnostics/staff-phones.webp": "Employee App",
+  "/assets/projects/diagnostics/staff-directory.webp": "Staff Directory",
+};
+
+const ProjectGallery = ({ title, images }: { title: string; images?: string[] }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -84,29 +127,7 @@ const ProjectGallery = ({ title, images, previewImage }: { title: string; images
       if (img.includes(":")) {
         return img.substring(img.indexOf(":") + 1);
       }
-      // Map local screenshot paths to clean, human-readable titles
-      const filename = img.split("/").pop() || "";
-      if (img.toLowerCase().endsWith(".pdf")) {
-        if (filename.toLowerCase().includes("aurea")) {
-          return "Introduction page of the Aurea document";
-        }
-        return filename.replace(".pdf", "").replace("-", " ");
-      }
-      if (filename.includes("admin-panel-ss")) return "Admin Console";
-      if (filename.includes("booking-page-ss")) return "Booking Page";
-      if (filename.includes("pos-page-ss")) return "POS Terminal";
-      if (filename.includes("order-panel-ss")) return "Kitchen Display System (KDS)";
-      if (filename.includes("aggregated-panel-ss")) return "Aggregated Analytics Dashboard";
-      if (filename.includes("inventory-panel-ss")) return "Inventory Control";
-      if (filename.includes("crm")) return "Sales CRM";
-      if (filename.includes("vendors")) return "Supplier & Procurement Portal";
-      if (filename.includes("inventory")) return "Inventory Management";
-      if (filename.includes("logistics")) return "Logistics & Dispatch";
-      if (filename.includes("settings")) return "Settings";
-      if (filename.includes("staff")) return "Home Collection Staff Mobile App";
-      if (filename.includes("records")) return "Patient Medical Records Dashboard";
-      if (filename.includes("user")) return "Online Collection Booking Page";
-      if (filename.includes("directory")) return "Healthcare Staff & Schedule Directory";
+      if (IMAGE_TITLES[img]) return IMAGE_TITLES[img];
     }
     return `${title} (Mockup ${idx + 1})`;
   };
@@ -128,73 +149,58 @@ const ProjectGallery = ({ title, images, previewImage }: { title: string; images
         role="button"
         tabIndex={0}
         aria-label={`Open photo gallery for ${title}`}
-        className="relative w-full aspect-[16/9] mt-6 rounded-lg overflow-hidden group border border-white/10 cursor-pointer focus:outline-none focus:ring-[1px] focus:ring-accent-400"
+        className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden group border border-white/[0.12] cursor-pointer focus:outline-none focus:ring-[1px] focus:ring-accent-400"
       >
         {isPlaceholder ? (
           <ProjectPlaceholderSVG title={getPlaceholderTitle()} />
         ) : (
           <div className="relative w-full h-full bg-neutral-950 flex items-center justify-center">
-            {previewImage ? (
-              <div className="absolute inset-0 transition-opacity duration-300 opacity-100">
-                <Image
-                  src={previewImage}
-                  alt={previewImage.toLowerCase().includes("aurea")
-                    ? `Introduction page image of the ${title} project document`
-                    : `Interface preview of the ${title} software platform`}
-                  fill
-                  className="object-cover"
-                  style={{ objectPosition: 'center 40%' }}
-                  priority
-                />
-              </div>
-            ) : (
-              images.map((img, idx) => {
-                if (img.toLowerCase().endsWith(".pdf")) {
-                  return (
-                    <div
-                      key={img}
-                      className={`absolute inset-0 bg-white flex items-center justify-center overflow-hidden pointer-events-none transition-opacity duration-300 ${idx === currentIndex ? "opacity-100" : "opacity-0"
-                        }`}
-                    >
-                      {idx === currentIndex && (
-                        <iframe
-                          src={`${img}#page=1&view=FitH&toolbar=0&navpanes=0&scrollbar=0`}
-                          className="absolute top-1/2 left-0 w-full pointer-events-none"
-                          style={{ height: '200%', border: 'none', transform: 'translateY(-50%)' }}
-                          scrolling="no"
-                          tabIndex={-1}
-                        />
-                      )}
-                    </div>
-                  );
-                }
-
+            {images.map((img, idx) => {
+              if (img.toLowerCase().endsWith(".pdf")) {
                 return (
                   <div
                     key={img}
-                    className={`absolute inset-0 transition-opacity duration-300 ${idx === currentIndex ? "opacity-100" : "opacity-0 pointer-events-none"
+                    className={`absolute inset-0 bg-white flex items-center justify-center overflow-hidden pointer-events-none transition-opacity duration-300 ${idx === currentIndex ? "opacity-100" : "opacity-0"
                       }`}
                   >
-                    <Image
-                      src={img}
-                      alt={`Screenshot of ${getImageTitle(img, idx)} interface within the ${title} application`}
-                      fill
-                      className={
-                        img.toLowerCase().includes("booking") ||
-                          img.toLowerCase().includes("vhss") ||
-                          img.toLowerCase().includes("tpss") ||
-                          img.toLowerCase().includes("sonass") ||
-                          img.toLowerCase().includes("docbox") ||
-                          img.toLowerCase().includes("/lab/")
-                          ? "object-contain object-center"
-                          : "object-cover object-top"
-                      }
-                      priority={idx === 0 || idx === currentIndex}
-                    />
+                    {idx === currentIndex && (
+                      <iframe
+                        src={`${img}#page=1&view=FitH&toolbar=0&navpanes=0&scrollbar=0`}
+                        className="absolute top-1/2 left-0 w-full pointer-events-none"
+                        style={{ height: '200%', border: 'none', transform: 'translateY(-50%)' }}
+                        scrolling="no"
+                        tabIndex={-1}
+                      />
+                    )}
                   </div>
                 );
-              })
-            )}
+              }
+
+              return (
+                <div
+                  key={img}
+                  className={`absolute inset-0 transition-opacity duration-300 ${idx === currentIndex ? "opacity-100" : "opacity-0 pointer-events-none"
+                    }`}
+                >
+                  <Image
+                    src={img}
+                    alt={`Screenshot of ${getImageTitle(img, idx)} interface within the ${title} application`}
+                    fill
+                    sizes={GALLERY_SIZES}
+                    className={
+                      img.toLowerCase().includes("booking") ||
+                        img.toLowerCase().includes("vhss") ||
+                        img.toLowerCase().includes("tpss") ||
+                        img.toLowerCase().includes("sonass") ||
+                        img.toLowerCase().includes("docbox")
+                        ? "object-contain object-center"
+                        : "object-cover object-top"
+                    }
+                    priority={idx === 0 || idx === currentIndex}
+                  />
+                </div>
+              );
+            })}
           </div>
         )}
         {currentImage.toLowerCase().endsWith(".pdf") && (
@@ -209,6 +215,8 @@ const ProjectGallery = ({ title, images, previewImage }: { title: string; images
           <>
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-100 transition-opacity duration-300 flex items-center justify-between px-3 pointer-events-none">
               <button
+                type="button"
+                aria-label="Previous screenshot"
                 onClick={(e) => {
                   e.stopPropagation();
                   prevImage();
@@ -220,6 +228,8 @@ const ProjectGallery = ({ title, images, previewImage }: { title: string; images
                 </svg>
               </button>
               <button
+                type="button"
+                aria-label="Next screenshot"
                 onClick={(e) => {
                   e.stopPropagation();
                   nextImage();
@@ -235,12 +245,13 @@ const ProjectGallery = ({ title, images, previewImage }: { title: string; images
               {images.map((_, idx) => (
                 <button
                   key={idx}
+                  type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     setCurrentIndex(idx);
                   }}
                   aria-label={`Go to slide ${idx + 1}`}
-                  className={`pointer-events-auto w-1.5 h-1.5 rounded-full transition-colors ${idx === currentIndex ? "bg-white" : "bg-white/40 hover:bg-white/60"}`}
+                  className={`pointer-events-auto relative w-1.5 h-1.5 rounded-full before:absolute before:-inset-x-[3px] before:-inset-y-2.5 before:content-[''] transition-colors ${idx === currentIndex ? "bg-white" : "bg-white/40 hover:bg-white/60"}`}
                 />
               ))}
             </div>
@@ -262,6 +273,8 @@ const ProjectGallery = ({ title, images, previewImage }: { title: string; images
             >
               {/* Close button */}
               <motion.button
+                type="button"
+                aria-label="Close"
                 initial={{ scale: 0.9, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.9, opacity: 0 }}
@@ -292,18 +305,26 @@ const ProjectGallery = ({ title, images, previewImage }: { title: string; images
                     style={{ border: 'none' }}
                   />
                 ) : (
-                  <Image
-                    src={currentImage}
-                    alt={`Detailed view of ${getPlaceholderTitle()} for the ${title} system dashboard`}
-                    fill
-                    className="object-contain object-center"
-                  />
+                  <React.Fragment key={currentImage}>
+                    {/* Already loaded by the card, so the next picture shows at once while the sharp one arrives */}
+                    <Image src={currentImage} alt="" aria-hidden fill sizes={GALLERY_SIZES} loading="eager" className="object-contain object-center" />
+                    <Image
+                      src={currentImage}
+                      alt={`Detailed view of ${getPlaceholderTitle()} for the ${title} system dashboard`}
+                      fill
+                      sizes="90vw"
+                      loading="eager"
+                      className="object-contain object-center"
+                    />
+                  </React.Fragment>
                 )}
 
                 {/* Navigation arrows in Lightbox */}
                 {images.length > 1 && (
                   <>
                     <button
+                      type="button"
+                      aria-label="Previous screenshot"
                       onClick={(e) => {
                         e.stopPropagation();
                         prevImage();
@@ -315,6 +336,8 @@ const ProjectGallery = ({ title, images, previewImage }: { title: string; images
                       </svg>
                     </button>
                     <button
+                      type="button"
+                      aria-label="Next screenshot"
                       onClick={(e) => {
                         e.stopPropagation();
                         nextImage();
@@ -359,79 +382,92 @@ const ProjectGallery = ({ title, images, previewImage }: { title: string; images
 
 const showcaseItems = [
   {
-    title: "Chai Mine",
-    src: "/assets/screenshots/chaimine.png",
-    isFiveFour: false,
-    category: "Website"
-  },
-  {
-    title: "Blackmont Academy",
-    src: "/assets/screenshots/blackmontss.png",
-    isFiveFour: false,
-    category: "Website"
-  },
-  {
     title: "Clayo AI",
-    src: "/assets/screenshots/clss.png",
+    link: "https://www.clayo.ai/",
+    src: "/assets/websites/clayo.webp",
     isFiveFour: false,
     category: "Conversational AI Platform"
   },
   {
+    title: "Chai Mine",
+    link: "https://chaimine.com/",
+    src: "/assets/websites/chai-mine.webp",
+    isFiveFour: false,
+    category: "Website"
+  },
+  {
     title: "TablePro",
-    src: "/assets/screenshots/tpss.png",
-    isFiveFour: true,
+    link: "https://tablepro.axonstudio.in/",
+    src: "/assets/websites/tablepro.webp",
+    isFiveFour: false,
     category: "Restaurant Booking System"
   },
   {
-    title: "Sona Hotels",
-    src: "/assets/screenshots/sonass.png",
-    isFiveFour: true,
-    category: "Hospitality Management Platform"
+    title: "Blackmont Academy",
+    link: "https://blackmontacademy.com/",
+    src: "/assets/websites/blackmont-academy.webp",
+    isFiveFour: false,
+    category: "Website"
   },
   {
     title: "Axon Studio",
-    src: "/assets/screenshots/axon.jpg",
+    link: "https://axonstudio.in/",
+    src: "/assets/websites/axon-studio.webp",
     isFiveFour: false,
     category: "Agency Landing Page"
   },
   {
     title: "Ask Insights",
-    src: "/assets/screenshots/askinsightsss.png",
+    link: "https://askinsights.uk/",
+    src: "/assets/websites/ask-insights.webp",
     isFiveFour: false,
     category: "HR & OB Consultancy"
   },
   {
-    title: "DocBox",
-    src: "/assets/screenshots/docbox.png",
-    isFiveFour: true,
-    category: "AI Document & Workflow Automation Platform"
-  },
-  {
     title: "Astita Media",
-    src: "/assets/screenshots/astitass.png",
+    link: "https://astitamedia.com/",
+    src: "/assets/websites/astita-media.webp",
     isFiveFour: false,
     category: "Content Agency"
   },
   {
-    title: "Inversiones Ibéricas",
-    src: "/assets/screenshots/ibericass.png",
-    isFiveFour: false,
-    category: "Finance Firm"
-  },
-  {
     title: "3 Hour Creator",
-    src: "/assets/screenshots/3hcreatorss.png",
+    link: "https://3hcreator.com/",
+    src: "/assets/websites/3-hour-creator.webp",
     isFiveFour: false,
     category: "Creative Studio"
   },
   {
-    title: "SmartBridge",
-    src: "/assets/screenshots/smartbridge.png",
+    title: "Wordsmith Strategy Hub",
+    link: "https://wordsmithstrategyhub.com/",
+    src: "/assets/websites/wordsmith.webp",
     isFiveFour: false,
-    category: "IoT Control Panel"
+    category: "Consultancy & Training"
+  },
+  {
+    title: "U First Coaching",
+    link: "https://ufirstcoaching.co.uk/",
+    src: "/assets/websites/u-first-coaching.webp",
+    isFiveFour: false,
+    category: "Life Coaching"
+  },
+  {
+    title: "Opinion",
+    link: "https://journal.wordsmithstrategyhub.com/",
+    src: "/assets/websites/journal.webp",
+    isFiveFour: false,
+    category: "Academic Journal"
   },
 ];
 
+
+const SHOWCASE_SIZES = "(min-width: 1360px) 1280px, 100vw";
+const THUMB_SIZES = "112px";
+
+const websitePoints = [
+  "High-converting business websites and lead systems aligned with sales objectives",
+  "SEO-aligned architecture for long-term organic visibility",
+];
 
 const WebShowcase = () => {
   const [current, setCurrent] = useState(0);
@@ -441,6 +477,7 @@ const WebShowcase = () => {
   const [canScrollRight, setCanScrollRight] = useState(true);
   const containerRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
+  const resumeTimer = useRef<ReturnType<typeof setTimeout>>();
 
   const updateScrollState = () => {
     const el = stripRef.current;
@@ -452,8 +489,18 @@ const WebShowcase = () => {
   const scrollStrip = (dir: "left" | "right") => {
     const el = stripRef.current;
     if (!el) return;
-    el.scrollBy({ left: dir === "left" ? -160 : 160, behavior: "smooth" });
+    const step = Math.max(160, el.clientWidth * 0.7);
+    el.scrollBy({ left: dir === "left" ? -step : step, behavior: "smooth" });
   };
+
+  useEffect(() => {
+    updateScrollState();
+    window.addEventListener("resize", updateScrollState);
+    return () => {
+      window.removeEventListener("resize", updateScrollState);
+      clearTimeout(resumeTimer.current);
+    };
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -484,7 +531,9 @@ const WebShowcase = () => {
   const goTo = (idx: number) => {
     setCurrent(idx);
     setIsAutoPlaying(false);
-    setTimeout(() => setIsAutoPlaying(true), 10000); // 10 seconds delay before resuming autoplay
+    // Autoplay resumes 10 seconds after the last click, not the first
+    clearTimeout(resumeTimer.current);
+    resumeTimer.current = setTimeout(() => setIsAutoPlaying(true), 10000);
   };
 
   const next = () => goTo((current + 1) % showcaseItems.length);
@@ -520,10 +569,13 @@ const WebShowcase = () => {
               {item.isFiveFour ? (
                 // Centered image using object-contain - keeps natural aspect ratio (e.g. 5:4 or vertical) and fits height
                 <div className="relative w-full h-full flex items-center justify-center bg-neutral-950">
+                  {/* Small copy, shown until the full picture has loaded */}
+                  <Image src={item.src} alt="" aria-hidden fill sizes={THUMB_SIZES} className="object-contain object-center" />
                   <Image
                     src={item.src}
                     alt={`${item.title} ${item.category} web interface showcase`}
                     fill
+                    sizes={SHOWCASE_SIZES}
                     className="object-contain object-center"
                     priority={isNear}
                   />
@@ -531,11 +583,14 @@ const WebShowcase = () => {
               ) : (
                 // Full Widescreen Layout
                 <div className="relative w-full h-full">
+                  {/* Small copy, shown until the full picture has loaded */}
+                  <Image src={item.src} alt="" aria-hidden fill sizes={THUMB_SIZES} className="object-cover object-left-top sm:object-top" />
                   <Image
                     src={item.src}
                     alt={`${item.title} ${item.category} web interface showcase`}
                     fill
-                    className="object-cover object-top"
+                    sizes={SHOWCASE_SIZES}
+                    className="object-cover object-left-top sm:object-top"
                     priority={isNear}
                   />
                 </div>
@@ -544,11 +599,23 @@ const WebShowcase = () => {
               {/* Gradient overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent pointer-events-none z-10" />
 
-              {/* Title overlay - positioned bottom-left */}
-              <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-10 z-10 pointer-events-none">
+              {/* The whole picture opens the live site */}
+              <a
+                href={item.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                tabIndex={idx === current ? 0 : -1}
+                aria-hidden={idx !== current}
+                aria-label={`Visit the ${item.title} website (opens in a new tab)`}
+                className="peer absolute inset-0 z-10 rounded-3xl focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent-400"
+              />
+
+              {/* Title overlay - positioned bottom-left. Underlined while the link above is hovered or focused */}
+              <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-10 z-10 pointer-events-none underline-offset-4 peer-hover:[&_h3]:underline peer-focus-visible:[&_h3]:underline">
                 <div className="max-w-xl">
                   <h3 className="text-base sm:text-2xl lg:text-3xl font-normal text-white tracking-tight">
                     {item.title}
+                    <ArrowUpRight strokeWidth={1.5} aria-hidden="true" className="ml-1.5 inline-block h-[0.9em] w-[0.9em] align-[-0.08em]" />
                   </h3>
                 </div>
               </div>
@@ -557,13 +624,13 @@ const WebShowcase = () => {
         })}
 
         {/* Navigation arrows */}
-        <div className="absolute inset-0 flex items-center justify-between px-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20">
-          <button onClick={prev} className="p-3 rounded-full bg-black/50 text-white hover:bg-black/80 backdrop-blur-sm transition-all border border-white/10 hover:scale-110">
+        <div className="absolute inset-0 flex items-center justify-between px-3 sm:px-4 z-20 pointer-events-none">
+          <button type="button" aria-label="Previous website" onClick={prev} className="pointer-events-auto p-2 sm:p-3 rounded-full bg-black/50 text-white hover:bg-black/80 backdrop-blur-sm transition-all border border-white/10 hover:scale-110">
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
           </button>
-          <button onClick={next} className="p-3 rounded-full bg-black/50 text-white hover:bg-black/80 backdrop-blur-sm transition-all border border-white/10 hover:scale-110">
+          <button type="button" aria-label="Next website" onClick={next} className="pointer-events-auto p-2 sm:p-3 rounded-full bg-black/50 text-white hover:bg-black/80 backdrop-blur-sm transition-all border border-white/10 hover:scale-110">
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
@@ -581,6 +648,7 @@ const WebShowcase = () => {
         {/* Left arrow — only when scrolled right */}
         {canScrollLeft && (
           <button
+            type="button"
             onClick={() => scrollStrip("left")}
             className="absolute left-0 top-1/2 -translate-y-1/2 z-10 p-1.5 rounded-full bg-neutral-900/90 text-white hover:bg-neutral-800 border border-white/10 transition-all"
             aria-label="Scroll thumbnails left"
@@ -594,18 +662,19 @@ const WebShowcase = () => {
         <div
           ref={stripRef}
           onScroll={updateScrollState}
-          className="flex gap-2 overflow-x-auto overflow-y-visible py-2 scrollbar-hide"
+          className="flex gap-2 overflow-x-auto overflow-y-visible py-2 scrollbar-hide lg:overflow-visible"
         >
           {showcaseItems.map((item, idx) => (
             <button
               key={item.src}
+              type="button"
               onClick={() => goTo(idx)}
-              className={`relative shrink-0 w-20 h-14 sm:w-24 sm:h-16 rounded-xl overflow-hidden border-2 transition-all duration-300 ${idx === current
+              className={`relative shrink-0 w-20 h-14 sm:w-24 sm:h-16 lg:h-auto lg:w-auto lg:min-w-0 lg:flex-1 lg:aspect-[3/2] rounded-xl overflow-hidden border-2 transition-all duration-300 ${idx === current
                 ? "border-accent-400 ring-2 ring-accent-400/30 scale-105"
                 : "border-white/10 hover:border-white/30 opacity-60 hover:opacity-100"
                 }`}
             >
-              <Image src={item.src} alt={`Thumbnail navigation for ${item.title} project`} fill className="object-cover object-top" />
+              <Image src={item.src} alt={`Thumbnail navigation for ${item.title} project`} fill sizes={THUMB_SIZES} className="object-cover object-top" />
             </button>
           ))}
         </div>
@@ -613,6 +682,7 @@ const WebShowcase = () => {
         {/* Right arrow — only when more content to the right */}
         {canScrollRight && (
           <button
+            type="button"
             onClick={() => scrollStrip("right")}
             className="absolute right-0 top-1/2 -translate-y-1/2 z-10 p-1.5 rounded-full bg-neutral-900/90 text-white hover:bg-neutral-800 border border-white/10 transition-all"
             aria-label="Scroll thumbnails right"
@@ -630,12 +700,12 @@ const WebShowcase = () => {
 const projects = [
   {
     title: "Multi-Outlet Restaurant POS & Franchise Control System",
-    link: "https://launch.axonstudio.in/",
+    link: "https://tablepro.axonstudio.in/",
     industry: "Restaurant & Hospitality",
     tag: "Operations Infrastructure",
     mobileTag: "Restaurant Operations Infrastructure",
     description:
-      "Centralized POS and operations system built for restaurant franchises to manage billing, table flow, kitchen coordination, self-ordering, and performance tracking across multiple outlets.",
+      "Centralized POS and operations system for restaurant franchises covering billing, table flow, kitchen coordination, self-ordering and performance across outlets.",
 
 
     results: [
@@ -644,35 +714,37 @@ const projects = [
       "Centralized reporting for franchise-level decision making",
     ],
     images: [
-      "/assets/saas/restaurant/admin-panel-ss.png",
-      "/assets/saas/restaurant/pos-page-ss.png",
-      "/assets/saas/restaurant/booking-page-ss.png",
-      "/assets/saas/restaurant/order-panel-ss-1.png",
-      "/assets/saas/restaurant/aggregated-panel-ss.png",
-      "/assets/saas/restaurant/inventory-panel-ss.png"
+      "/assets/projects/tablepro/admin-panel.webp",
+      "/assets/projects/tablepro/pos.webp",
+      "/assets/projects/tablepro/booking.webp",
+      "/assets/projects/tablepro/kitchen-display.webp",
+      "/assets/projects/tablepro/analytics.webp",
+      "/assets/projects/tablepro/inventory.webp"
     ]
   },
   {
-    title: "Diagnostic Centre Booking & Home Sample Collection App",
-    industry: "Healthcare & Diagnostics",
-    tag: "Healthcare Operations Platform",
-    mobileTag: "Healthcare Operations Platform",
+    id: "agentic-crm",
+    title: "Agentic CRM for Sales\u00a0Teams",
+    industry: "Sales & Business Development",
+    tag: "AI Sales CRM",
+    mobileTag: "AI Sales CRM",
     description:
-      "Online booking and payment system built for diagnostic centres to manage lab test scheduling, home sample collection logistics, digital reports, and staff coordination through a unified platform.",
+      "AI agents find and qualify companies that fit your profile, run omnichannel outreach across platforms and log every reply. Your team approves each lead and message.",
     results: [
-      "Secure online test booking with integrated payment processing",
-      "Field staff dashboard for viewing assigned home collections and updating status in real time",
-      "Central lab panel to coordinate technicians, routes, and report delivery",
+      "Prospecting by industry, region and buying signal",
+      "Omnichannel outreach and response tracking for every lead",
+      "AI-drafted messages with approval before sending",
     ],
     images: [
-      "/assets/saas/lab/staff.png",
-      "/assets/saas/lab/records.png",
-      "/assets/saas/lab/user.png",
-      "/assets/saas/lab/directory.png"
+      "/assets/projects/agentic-crm/workflow.webp",
+      "/assets/projects/agentic-crm/leads.webp",
+      "/assets/projects/agentic-crm/outreach.webp",
+      "/assets/projects/agentic-crm/engagement.webp"
     ]
   },
   {
-    title: "Salon Chain Appointment & Workforce Management Platform",
+    id: "salon-booking",
+    title: "Salon Chain Appointment & Workforce\u00a0Management",
     industry: "Salon & Wellness",
     tag: "Franchise Operations System",
     mobileTag: "Salon Franchise Operations System",
@@ -684,8 +756,60 @@ const projects = [
       "Dynamic staff scheduling aligned to appointment load",
       "Staff performance and payroll tracking in one system",
     ],
-    previewImage: "/assets/saas/aurea/aureass.png",
-    images: ["/assets/saas/aurea/Aurea.pdf"]
+    images: [
+      "/assets/projects/salon/appointments.webp",
+      "/assets/projects/salon/customers.webp",
+      "/assets/projects/salon/memberships.webp",
+      "/assets/projects/salon/billing.webp",
+      "/assets/projects/salon/inventory.webp",
+      "/assets/projects/salon/phones.webp",
+      "/assets/projects/salon/desktop-and-phone.webp"
+    ]
+  },
+  {
+    id: "opinion-journal",
+    // The non-breaking space keeps "Journal Management" on one line
+    title: "Journal\u00a0Management System",
+    link: "https://journal.wordsmithstrategyhub.com/",
+    industry: "Education & Publishing",
+    tag: "Journal Management Platform",
+    mobileTag: "Journal Management Platform",
+    description:
+      "Website and editorial system for a peer-reviewed business journal. Authors submit and pay online, editors run review, and issues are archived.",
+    results: [
+      "Online submission, peer review and tracking",
+      "48 papers in two issues, in one public archive",
+      "UPI or PayPal fees, confirmed before publishing",
+    ],
+    images: [
+      "/assets/projects/journal/home.webp",
+      "/assets/projects/journal/editor-dashboard.webp",
+      "/assets/projects/journal/editor-review.webp",
+      "/assets/projects/journal/special-issue.webp",
+      "/assets/projects/journal/article.webp",
+      "/assets/projects/journal/system-chart.webp",
+      "/assets/projects/journal/process-chart.webp"
+    ]
+  },
+  {
+    title: "Software Supply Chain Security & SBOM Platform",
+    industry: "Cybersecurity & Compliance",
+    tag: "Software Supply Chain Security",
+    mobileTag: "Software Supply Chain Security",
+    description:
+      "Security platform that lists every software component in a codebase, checks for known vulnerabilities and tracks risk across the software supply chain.",
+    results: [
+      "SPDX, CycloneDX, Cryptographic and AI inventories",
+      "Vulnerabilities listed with any fix versions",
+      "Compares scans, scores risk and exports PDFs",
+    ],
+    images: [
+      "/assets/projects/sbom/components.webp",
+      "/assets/projects/sbom/vulnerabilities.webp",
+      "/assets/projects/sbom/compare.webp",
+      "/assets/projects/sbom/cryptography.webp",
+      "/assets/projects/sbom/trend.webp"
+    ]
   },
   {
     title: "Manufacturing CRM & Supply Chain Suite",
@@ -693,19 +817,38 @@ const projects = [
     tag: "Enterprise Workflow System",
     mobileTag: "Manufacturing Workflow System",
     description:
-      "Custom-built CRM and supply chain platform enabling manufacturers to manage leads, vendor coordination, procurement cycles, inventory movement, and order fulfillment within a structured operational workflow.",
+      "CRM and supply chain platform enabling manufacturers to manage leads, vendor coordination, procurement cycles, inventory movement, and order fulfillment.",
 
     results: [
-      "Reduced procurement delays with automated supplier workflows",
-      "Full visibility from raw material intake to dispatch",
-      "Real-time operational reporting across sales, procurement, and logistics teams",
+      "Purchase orders, approvals and vendor alerts",
+      "Material and product stock, with low-stock flags",
+      "Reporting across sales, procurement, and logistics teams",
     ],
     images: [
-      "/assets/saas/supplier/crm.png",
-      "/assets/saas/supplier/vendors.png",
-      "/assets/saas/supplier/inventory.png",
-      "/assets/saas/supplier/logistics.png",
-      "/assets/saas/supplier/settings.png"
+      "/assets/projects/manufacturing/crm.webp",
+      "/assets/projects/manufacturing/vendors.webp",
+      "/assets/projects/manufacturing/inventory.webp",
+      "/assets/projects/manufacturing/logistics.webp"
+    ]
+  },
+  {
+    id: "diagnostic-centre",
+    title: "Diagnostic Centre Booking & Home Sample Collection App",
+    industry: "Healthcare & Diagnostics",
+    tag: "Healthcare Operations Platform",
+    mobileTag: "Healthcare Operations Platform",
+    description:
+      "Booking and payment system for diagnostic centres, covering lab tests, home sample collection, digital reports and staff coordination.",
+    results: [
+      "Online lab test booking with secure payments",
+      "Field staff update sample collections in real time",
+      "Lab panel to manage technicians, routes and reports",
+    ],
+    images: [
+      "/assets/projects/diagnostics/customer-app.webp",
+      "/assets/projects/diagnostics/patient-records.webp",
+      "/assets/projects/diagnostics/staff-phones.webp",
+      "/assets/projects/diagnostics/staff-directory.webp"
     ]
   },
   // {
@@ -725,314 +868,78 @@ const projects = [
 
 ];
 
-const capabilities = [
-  {
-    title: "Revenue Infrastructure Systems",
-    description:
-      "We build structured digital systems that eliminate operational chaos and unlock predictable revenue growth for businesses.",
-    items: [
-      "POS, ordering, reservation systems",
-      "Franchise and multi-location management platforms",
-      "CRM, supply chain, and operations software",
-      "Dashboards, reporting, and analytics tools",
-    ],
-  },
-  {
-    title: "Operational ERP & Internal Platforms",
-    description:
-      "Purpose-built internal systems engineered around your workflow, from multi-location management to role-based operational control.",
-    items: [
-      "Custom ERP for service businesses",
-      "Multi-branch & franchise management platforms",
-      "Role-based admin dashboards & access control",
-      "Inventory, supply chain & process automation",
-    ],
-  },
-  {
-    title: "Automation & Scalable Architecture",
-    description:
-      "Backend systems structured for long-term scale. Resilient, secure, and designed to handle growth without breaking operations.",
-    items: [
-      "Automated workflows and system integrations",
-      "Payment lifecycle & reconciliation logic",
-      "API integrations & workflow automation",
-      "Architecture designed for long-term expansion",
-    ],
-  },
-];
-
-const stats = [
-  { value: COMPANY_METRICS.projects, label: "Projects Delivered" },
-  { value: COMPANY_METRICS.industriesServed, label: "Industries Served" },
-  { value: COMPANY_METRICS.clientsWorldwide, label: "Clients Worldwide" },
-  { value: COMPANY_METRICS.usersManaged, label: "Users Managed" },
-];
+const ProjectTitle = ({ title, link }: { title: string; link?: string }) =>
+  link ? (
+    <a href={link} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
+      {title}
+      <ArrowUpRight size={24} strokeWidth={1.75} aria-label="Opens in a new tab" className="ml-1 inline-block align-[-0.1em]" />
+    </a>
+  ) : (
+    <>{title}</>
+  );
 
 export default function PortfolioPage() {
   const workRef = useRef<HTMLElement | null>(null);
-  const [scrollToWork, setScrollToWork] = useState(false);
   const router = useRouter();
 
-  // scroll when the button on this page is clicked
-  useEffect(() => {
-    if (scrollToWork && workRef.current) {
-      workRef.current.scrollIntoView({ behavior: "smooth" });
-      setScrollToWork(false);
-    }
-  }, [scrollToWork]);
+  const scrollToWork = () => workRef.current?.scrollIntoView({ behavior: "smooth" });
 
   // if the URL contains a hash when the page loads, scroll to the section
   useEffect(() => {
-    if (typeof window !== "undefined" && window.location.hash === "#work" && workRef.current) {
-      workRef.current.scrollIntoView({ behavior: "smooth" });
+    if (window.location.hash === "#work") {
+      scrollToWork();
       // clear the hash from url without scrolling again
       router.replace("/portfolio", { scroll: false });
     }
   }, [router]);
 
   return (
-    <div className="bg-neutral-950 text-white relative overflow-x-hidden ">
-      {/* Grid pattern background */}
-      {/* grid pattern is global; removed to avoid double overlay */}
-
+    <div className="bg-neutral-950 text-white">
       <Navbar />
 
-      {/* ── Hero ── */}
-      <BackgroundBeamsWithCollision className="pt-24 pb-6 sm:pt-28 sm:pb-20 relative overflow-hidden h-auto md:h-auto min-h-screen bg-transparent dark:bg-transparent bg-none dark:bg-none flex flex-col justify-start">
-        {/* Background orbs */}
-        <div className="absolute -top-40 -left-40 w-[500px] h-[500px] orb-gradient orb-primary opacity-40 pointer-events-none"></div>
-        <div className="absolute top-20 -right-40 w-[400px] h-[400px] orb-gradient orb-secondary opacity-30 pointer-events-none"></div>
+      <PortfolioHero />
 
-        <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-7xl lg:px-8 relative z-20">
-          <div className="flex flex-col items-center text-center mt-12">
-            <h1 className="max-w-6xl text-4xl font-normal tracking-tight sm:text-5xl lg:text-7xl leading-[1.1]">
-              Software that runs businesses.
-              <br />
-              <span className="gradient-text-subtle">Websites that grow them.</span>
-            </h1>
-            <p className="mt-8 max-w-2xl text-lg text-neutral-400 sm:text-xl leading-relaxed">
-              We partner with businesses across industries to design and build software platforms, internal systems and high-converting websites engineered to deliver real, measurable results.
-            </p>
-            <div className="mt-10 sm:mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 w-full">
-              <Link href="/contact" className="w-full sm:w-auto">
-                <button className="btn-premium group w-full sm:w-auto inline-flex items-center justify-center rounded-full px-8 py-4 text-base font-semibold text-white">
-                  <span>Start a project</span>
-                  <span className="ml-2 flex items-center justify-center transition-transform duration-200 group-hover:translate-x-1">
-                    <ArrowRight className="w-4 h-4" />
-                  </span>
-                </button>
-              </Link>
-              <button
-                onClick={() => setScrollToWork(true)}
-                className="btn-secondary w-full sm:w-auto inline-flex items-center justify-center rounded-full px-8 py-4 text-base font-medium text-white"
-              >
-                View our work
-              </button>
-            </div>
-          </div>
+      <Capabilities />
 
-          {/* Stats bar */}
-          <div className="mt-16 grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {stats.map((stat) => (
-              <div
-                key={stat.label}
-                className="glass-card glass-card-hover rounded-2xl p-6 text-center"
-              >
-                <p className="text-4xl font-medium tracking-tight gradient-text-subtle">
-                  {stat.value}
-                </p>
-                <p className="mt-2 text-sm text-neutral-400">{stat.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </BackgroundBeamsWithCollision>
-
-      {/* ── What We Do ── */}
-      <section className="relative py-24 sm:py-32">
-        <div className="absolute bottom-0 left-0 right-0 section-divider"></div>
-
-        <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-7xl lg:px-8">
-          <div className="flex flex-col gap-4">
-            <span className="text-sm font-medium uppercase tracking-widest text-accent-400">
-              What We Do
-            </span>
-            <h2 className="text-3xl font-normal tracking-tight sm:text-4xl lg:text-5xl">
-              Our Capabilities
-            </h2>
-            <p className="max-w-2xl text-base text-neutral-400 sm:text-lg">
-              We design and engineer business-critical systems that improve efficiency, visibility, and revenue control.
-            </p>
-          </div>
-
-          <div className="mt-16 grid gap-6 lg:grid-cols-3">
-            {capabilities.map((cap, index) => (
-              <div
-                key={cap.title}
-                className="glass-card glass-card-hover flex flex-col rounded-3xl p-8 group"
-              >
-                <div className="w-12 h-12 rounded-2xl bg-accent-500/10 border border-accent-500/20 flex items-center justify-center mb-6 group-hover:bg-accent-500/20 transition-colors">
-                  <span className="text-accent-400 font-medium">{String(index + 1).padStart(2, '0')}</span>
+      <section id="work" ref={workRef} className="scroll-mt-8 bg-neutral-925 py-24 text-white sm:py-32">
+        <div className="site-container">
+          <h2 className="display-lg">Software projects</h2>
+          <div className="mt-12 flex flex-col gap-16 sm:mt-16 lg:gap-24">
+            {projects.map((project) => (
+              <article key={project.title} id={project.id} className="scroll-mt-28 grid items-center gap-8 lg:grid-cols-12 lg:gap-x-16">
+                <div className="lg:col-span-7">
+                  <ProjectGallery title={project.title} images={project.images} />
                 </div>
-                <h3 className="text-xl font-normal group-hover:text-accent-300 transition-colors">{cap.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-neutral-400">
-                  {cap.description}
-                </p>
-                <ul className="mt-6 flex-1 space-y-3">
-                  {cap.items.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-3 text-sm text-neutral-300"
-                    >
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-400" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Featured Work ── */}
-      <section id="work" ref={workRef} className="relative py-24 sm:py-32 overflow-hidden">
-        <div className="absolute top-0 left-0 right-0 section-divider"></div>
-        <div className="absolute bottom-0 left-0 right-0 section-divider"></div>
-
-        {/* Background orbs */}
-        <div className="absolute top-1/3 -left-40 w-96 h-96 orb-gradient orb-secondary opacity-20"></div>
-        <div className="absolute bottom-1/4 -right-40 w-80 h-80 orb-gradient orb-primary opacity-20"></div>
-
-        <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-7xl lg:px-8 relative">
-          <div className="flex flex-col gap-4">
-            <span className="text-sm font-medium uppercase tracking-widest text-accent-400">
-              Portfolio
-            </span>
-            <h2 className="text-3xl font-normal tracking-tight sm:text-4xl lg:text-5xl">
-              Featured Projects
-            </h2>
-            <p className="max-w-2xl text-base text-neutral-400 sm:text-lg">
-              A selection of operational systems we&apos;ve built for
-              our clients across industries.
-            </p>
-          </div>
-
-          <div className="mt-16 grid gap-6 lg:grid-cols-2">
-            {projects.map((project, idx) => (
-              <article
-                key={project.title}
-                className="glass-card glass-card-hover group relative flex flex-col justify-between rounded-3xl p-8"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="rounded-full bg-accent-500/10 border border-accent-500/20 px-4 py-1.5 text-xs font-medium text-accent-300">
-                      <span className="sm:hidden">{project.mobileTag}</span>
-                      <span className="hidden sm:inline">{project.tag}</span>
-                    </span>
-                    <span className="hidden sm:inline text-xs text-neutral-500 font-medium">
-                      {project.industry}
-                    </span>
-                  </div>
-                  <h3 className="mt-6 text-xl font-normal group-hover:text-accent-300 transition-colors sm:text-2xl">
-                    {"link" in project && project.link ? (
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener"
-                        className="underline-offset-4 hover:underline"
-                      >
-                        {project.title}
-                        <svg className="ml-2 inline-block h-5 w-5 align-[-0.125em]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                          <path d="M10 6V8H5V19H16V14H18V20C18 20.5523 17.5523 21 17 21H4C3.44772 21 3 20.5523 3 20V7C3 6.44772 3.44772 6 4 6H10ZM21 3V11H19L18.9999 6.413L11.2071 14.2071L9.79289 12.7929L17.5849 5H13V3H21Z" />
-                      </svg>
-                      </a>
-                    ) : (
-                      project.title
-                    )}
+                <div className="lg:col-span-5">
+                  <p className="text-base text-neutral-400">{project.industry}</p>
+                  <h3 className="mt-2 text-balance text-3xl font-medium leading-[1.1] tracking-[-0.03em] max-[359px]:text-[26px] sm:text-4xl">
+                    <ProjectTitle title={project.title} link={project.link} />
                   </h3>
-                  <p className="mt-4 text-base leading-relaxed text-neutral-400">
-                    {project.description}
-                  </p>
-                  <ProjectGallery title={project.title} images={project.images} previewImage={project.previewImage} />
+                  <p className="mt-4 text-lg leading-7 text-neutral-400">{project.description}</p>
+                  <ProjectResults results={project.results} className="mt-8" />
                 </div>
-                <ul className="mt-8 space-y-3 border-t border-white/5 pt-6">
-                  {project.results.map((r) => (
-                    <li
-                      key={r}
-                      className="flex items-start gap-3 text-sm text-neutral-300"
-                    >
-                      <svg
-                        className="mt-0.5 h-5 w-5 shrink-0 text-accent-400"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        strokeWidth={2}
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M5 13l4 4L19 7"
-                        />
-                      </svg>
-                      <span>{r}</span>
-                    </li>
-                  ))}
-                </ul>
-
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── Web Development & SEO Showcase ── */}
-      <section className="relative py-24 sm:py-32 overflow-hidden">
-        <div className="absolute top-0 left-0 right-0 section-divider"></div>
-
-        {/* Background orbs */}
-        <div className="absolute top-1/4 -right-40 w-96 h-96 orb-gradient orb-primary opacity-20"></div>
-        <div className="absolute bottom-1/3 -left-40 w-80 h-80 orb-gradient orb-secondary opacity-15"></div>
-
-        <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-7xl lg:px-8 relative">
-          <div className="flex flex-col gap-4">
-            <span className="text-sm font-medium uppercase tracking-widest text-accent-400">
-              Web Development & SEO
-            </span>
-            <h2 className="text-3xl font-normal tracking-tight sm:text-4xl lg:text-5xl">
-              High-Converting Business Websites & Lead Systems
-            </h2>
-            <p className="max-w-3xl text-base text-neutral-400 sm:text-lg">
-              Performance-focused websites and landing systems engineered to generate qualified leads, establish authority, and align directly with revenue goals.
-            </p>
-          </div>
-
-          {/* Results row */}
-          <div className="mt-10 grid gap-4 sm:grid-cols-3">
-            {[
-              "Optimized build structure for strong performance scores",
-              "Clear conversion journeys aligned with sales objectives",
-              "SEO-aligned architecture for long-term organic visibility",
-            ].map((r) => (
-              <div key={r} className="flex items-start gap-3 glass-card rounded-2xl px-5 py-4">
-                <svg className="mt-0.5 h-5 w-5 shrink-0 text-accent-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-                <span className="text-sm text-neutral-300">{r}</span>
-              </div>
+      <section id="websites" className="scroll-mt-8 py-24 sm:py-32">
+        <div className="site-container">
+          <h2 className="display-lg">Websites</h2>
+          <div className="mt-8 grid gap-6 sm:mt-12 sm:grid-cols-2">
+            {websitePoints.map((text) => (
+              <p key={text} className="text-balance border-t border-white/[0.12] pt-6 text-xl font-medium tracking-[-0.02em] sm:text-2xl">
+                <span className="block max-w-lg"><Unbroken>{text}</Unbroken></span>
+              </p>
             ))}
           </div>
-
-          {/* Slideshow */}
           <WebShowcase />
         </div>
       </section>
 
-      {/* ── Case Study ── */}
-      <CaseStudiesSection />
-
       <Process />
-
+      <CaseStudiesSection />
       <Reviews />
       <Cta1 />
       <Footer />

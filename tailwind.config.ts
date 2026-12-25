@@ -34,15 +34,27 @@ module.exports = {
         sans: ["var(--font-geist-sans)"],
       },
       colors: {
+        // The colours themselves live in app/globals.css
+        white: "rgb(var(--n-50) / <alpha-value>)",
+        black: "rgb(var(--n-950) / <alpha-value>)",
+        mint: "rgb(var(--mint) / <alpha-value>)",
+        "on-accent": "rgb(var(--on-accent) / <alpha-value>)",
+        "on-accent-card": "rgb(var(--on-accent-card) / <alpha-value>)",
+        neutral: Object.fromEntries(
+          [50, 100, 200, 300, 400, 500, 600, 700, 750, 800, 875, 900, 925, 950].map((step) => [
+            step,
+            `rgb(var(--n-${step}) / <alpha-value>)`,
+          ])
+        ),
         primat: "rgba(231, 229, 228, 0.75)",
         primary: colors.neutral,
         // Premium accent colors
         accent: {
-          50: "rgba(var(--accent-primary), <alpha-value>)",
-          100: "rgba(var(--accent-primary), <alpha-value>)",
-          200: "rgba(var(--accent-primary), <alpha-value>)",
-          300: "rgba(var(--accent-primary), <alpha-value>)",
-          400: "rgba(var(--accent-primary), <alpha-value>)",
+          50: "rgba(var(--accent-light), <alpha-value>)",
+          100: "rgba(var(--accent-light), <alpha-value>)",
+          200: "rgba(var(--accent-light), <alpha-value>)",
+          300: "rgba(var(--accent-light), <alpha-value>)",
+          400: "rgba(var(--accent-light), <alpha-value>)",
           500: "rgba(var(--accent-primary), <alpha-value>)",
           600: "rgba(var(--accent-primary), <alpha-value>)",
           700: "rgba(var(--accent-primary), <alpha-value>)",

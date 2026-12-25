@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = "https://axonstudio.in";
-const OG_IMAGE = `${SITE_URL}/assets/screenshots/ogi.jpg`;
+export const OG_IMAGE = `${SITE_URL}/assets/og/axon-studio-og.png`;
+export const OG_IMAGE_ALT = "Axon Studio: We build the systems your business runs on";
 
 type PageMetaInput = {
   title: string;
@@ -33,7 +34,7 @@ export function pageMetadata({
           url: OG_IMAGE,
           width: 1200,
           height: 630,
-          alt: title,
+          alt: OG_IMAGE_ALT,
         },
       ],
       locale: "en_US",

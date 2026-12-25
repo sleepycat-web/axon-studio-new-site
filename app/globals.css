@@ -13,19 +13,43 @@ html {
 }
 
 :root {
-  --foreground-rgb: 255, 255, 255;
-  --background-start-rgb: 10, 10, 10;
-  --background-end-rgb: 10, 10, 10;
-
-  /* Premium accent colors - Neon Cyberpunk SaaS theme */
-  --accent-primary: 255, 0, 85; /* Neon Red */
-  --accent-secondary: 255, 120, 0; /* Orange */
-  --accent-tertiary: 255, 200, 0; /* Yellow */
+  /* Black #000000, Persian Blue #1129D3, Lime #BBF714, Mint Cream #DEE7E0, White #FFFDFD */
+  /* --n-950 is the page, 925 to 750 are panels, 700 to 50 are text */
+  --n-50: 255 253 253;
+  --n-100: 255 253 253;
+  --n-200: 246 244 244;
+  --n-300: 227 225 225;
+  --n-400: 173 171 171;
+  --n-500: 153 152 152;
+  --n-600: 82 82 82;
+  --n-700: 62 62 62;
+  --n-750: 31 31 34;
+  --n-800: 25 25 27;
+  --n-875: 17 17 19;
+  --n-900: 12 12 14;
+  --n-925: 9 9 10;
+  --n-950: 0 0 0;
+  --mint: 222 231 224;
+  /* The green of the case study diagrams, the same lime as --accent-light */
+  --diagram: 187 247 20;
+  --accent-primary: 17, 41, 211;
+  --accent-light: 187, 247, 20;
+  --button: #bbf714;
+  --button-text: #000000;
+  --button-hover: #a4db0e;
+  --on-accent: 255 253 253;
+  --cta-button: #bbf714;
+  --cta-button-text: #000000;
+  --cta-card: #fffdfd;
+  --on-accent-card: 0 0 0;
+  --calendar: invert(1) saturate(2.22) hue-rotate(41deg) brightness(1.41) saturate(0.92);
+  --accent-secondary: var(--accent-primary);
+  --accent-tertiary: var(--accent-primary);
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: rgb(var(--background-start-rgb));
+  color: rgb(var(--n-50));
+  background: rgb(var(--n-950));
 }
 
 /* Modern gradient text utility */
@@ -59,22 +83,23 @@ body {
   border: 1px solid rgba(0, 0, 0, 0.2);
 }
 
-/* Glass morphism card */
+/* Raised card: a surface step and a hairline */
 .glass-card {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgb(var(--n-900));
+  border: 1px solid rgb(var(--n-50) / 0.08);
+}
+
+/* Cards inside a case study slide have a clearer edge than elsewhere. Neutral, because lime was too harsh */
+.case-slides .glass-card {
+  border-color: rgb(var(--n-500) / 0.3);
 }
 
 .glass-card-hover {
-  transition: all 0.3s ease;
+  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .glass-card-hover:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(var(--accent-primary), 0.3);
-  transform: translateY(-2px);
+  background: rgb(var(--n-875));
 }
 
 /* Premium glow effects */
@@ -112,7 +137,7 @@ body {
 
 /* Animated gradient background */
 .animated-gradient-bg {
-  background: linear-gradient(-45deg, #0a0a0a, #1a1a2e, #16213e, #0f0f23);
+  background: linear-gradient(-45deg, rgb(var(--n-950)), #1a1a2e, #16213e, #0f0f23);
   background-size: 400% 400%;
   animation: gradientShift 15s ease infinite;
 }
@@ -147,64 +172,235 @@ body {
   pointer-events: none;
 }
 
-/* Premium button styles */
+/* Everything that can be clicked shows the pointer */
+a[href],
+button:not(:disabled),
+[role="button"] {
+  cursor: pointer;
+}
+
+/* Buttons */
+.btn-premium,
+.btn-secondary,
+.btn-white {
+  border-radius: 10px;
+  font-weight: 500;
+  transition-property: background-color, border-color, color, transform;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-premium:active,
+.btn-secondary:active,
+.btn-white:active {
+  transform: scale(0.98);
+}
+
 .btn-premium {
-  background: rgb(var(--accent-primary));
-  box-shadow: 0 4px 15px -3px rgba(var(--accent-primary), 0.4);
-  transition: all 0.3s ease;
+  background: var(--button);
+  color: var(--button-text);
 }
 
 .btn-premium:hover {
-  background: rgba(var(--accent-primary), 0.8);
-  box-shadow: 0 6px 25px -3px rgba(var(--accent-primary), 0.5);
-  transform: translateY(-1px);
+  background: var(--button-hover);
 }
 
 .btn-secondary {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: all 0.3s ease;
+  background: rgb(var(--n-875));
+  border: 1px solid rgb(var(--n-50) / 0.08);
+  color: rgb(var(--n-50));
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(var(--accent-primary), 0.4);
+  background: rgb(var(--n-750));
+  border-color: rgb(var(--n-50) / 0.3);
 }
 
-/* Radial gradient orbs for backgrounds */
-.orb-gradient {
+/* For use on the blue panels */
+.btn-white {
+  background: rgb(var(--n-50));
+  border: 1px solid transparent;
+  color: rgb(var(--n-950));
+}
+
+.btn-white:hover {
+  background: rgb(var(--n-300));
+}
+
+.btn-lg,
+.btn-sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.btn-lg {
+  height: 48px;
+  padding: 0 20px;
+  font-size: 16px;
+}
+
+.btn-sm {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+/* Calendly has no colour or size settings on this plan. The filter turns its white page black and its
+   blue into the site lime, the layer on top takes the yellow tint back out of the greys, and the scale
+   makes the calendar larger */
+.booking-calendar {
+  position: relative;
+  isolation: isolate;
+}
+
+.booking-calendar::after {
+  content: "";
   position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
+  inset: 0;
+  background: rgb(0 0 16);
+  mix-blend-mode: color-dodge;
   pointer-events: none;
 }
 
-.orb-primary {
-  background: radial-gradient(circle, rgba(var(--accent-primary), 0.15) 0%, transparent 70%);
+.booking-calendar div iframe {
+  mix-blend-mode: screen;
+  filter: var(--calendar);
 }
 
-.orb-secondary {
-  background: radial-gradient(circle, rgba(var(--accent-secondary), 0.12) 0%, transparent 70%);
+@media (min-width: 640px) {
+  .booking-calendar div iframe {
+    width: 80%;
+    height: 80%;
+    transform: scale(1.25);
+    transform-origin: 0 0;
+  }
+}
+
+/* Large headlines */
+.display-xl,
+.display-lg {
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.display-xl {
+  font-size: clamp(42px, 7.6vw, 120px);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.display-lg {
+  font-size: clamp(38px, 5.6vw, 88px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+/* Hero entrance: each headline line rises out of its own mask, once */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+
+.line-mask > span {
+  display: block;
+  animation: line-up 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rise-in {
+  animation: rise-in 800ms 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes line-up {
+  from { transform: translateY(105%); }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+/* Work moving along the lines of the agent canvas */
+.agent-flow {
+  stroke-dasharray: 6 5;
+  animation: agent-flow 900ms linear infinite;
+}
+
+@keyframes agent-flow {
+  to { stroke-dashoffset: -11; }
+}
+
+.section-title {
+  max-width: 36rem;
+  font-size: 32px;
+  line-height: 1.15;
+  font-weight: 500;
+  color: rgb(var(--n-50));
+  text-wrap: balance;
+}
+
+@media (min-width: 640px) {
+  .section-title {
+    font-size: 40px;
+    letter-spacing: -0.02em;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--n-50));
+  outline-offset: 2px;
+}
+
+.on-light :focus-visible,
+.bg-white :focus-visible {
+  outline-color: rgb(var(--n-950));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .line-mask > span,
+  .rise-in,
+  .agent-flow {
+    animation: none;
+  }
+}
+
+/* Background glows are off across the site */
+.orb-gradient {
+  display: none;
 }
 
 /* Section divider */
 .section-divider {
   height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(var(--accent-primary), 0.3) 50%, transparent 100%);
-}
-
-/* Smooth scroll */
-html {
-  scroll-behavior: smooth;
+  background: rgb(var(--n-50) / 0.08);
 }
 
 /* Selection style */
 ::selection {
-  background: rgba(var(--accent-primary), 0.3);
-  color: white;
+  background: rgb(var(--accent-primary));
+  color: rgb(var(--on-accent));
+}
+
+/* The page width and side padding for every section. Change it here, never per section */
+@layer components {
+  .site-container {
+    @apply mx-auto w-full max-w-[1440px] px-4 sm:px-8 xl:px-20;
+  }
 }
 
 @layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
   .text-balance {
     text-wrap: balance;
   }

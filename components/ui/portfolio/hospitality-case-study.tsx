@@ -1,11 +1,11 @@
 "use client";
-import { ArrowRight } from "lucide-react";
 import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import type { CaseStudySlide } from "@/components/ui/portfolio/case-study-deck";
+import { ctaSlide } from "@/components/ui/portfolio/case-study-cta";
+import Timeline from "@/components/ui/portfolio/timeline";
 
 /* ── Lightbox for case-study screenshots ── */
 const CaseStudyLightbox = ({
@@ -21,12 +21,14 @@ const CaseStudyLightbox = ({
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
+      // Listens before the slides do, so the arrow keys change the picture and not the slide behind it
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") e.stopPropagation();
       if (e.key === "Escape") onClose();
       else if (e.key === "ArrowRight") setIdx((i) => (i + 1) % images.length);
       else if (e.key === "ArrowLeft") setIdx((i) => (i - 1 + images.length) % images.length);
     };
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
+    window.addEventListener("keydown", handleKey, true);
+    return () => window.removeEventListener("keydown", handleKey, true);
   }, [images.length, onClose]);
 
   return createPortal(
@@ -40,6 +42,8 @@ const CaseStudyLightbox = ({
     >
       {/* Close */}
       <button
+        type="button"
+        aria-label="Close"
         onClick={onClose}
         className="absolute top-4 right-4 sm:top-6 sm:right-6 p-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 text-white transition-all z-[10000]"
       >
@@ -63,6 +67,8 @@ const CaseStudyLightbox = ({
         {images.length > 1 && (
           <>
             <button
+              type="button"
+              aria-label="Previous image"
               onClick={() => setIdx((i) => (i - 1 + images.length) % images.length)}
               className="absolute left-0 p-3 rounded-full bg-black/60 text-white hover:bg-black/90 backdrop-blur-sm transition-all border border-white/10 hover:scale-110 z-10"
             >
@@ -71,6 +77,8 @@ const CaseStudyLightbox = ({
               </svg>
             </button>
             <button
+              type="button"
+              aria-label="Next image"
               onClick={() => setIdx((i) => (i + 1) % images.length)}
               className="absolute right-0 p-3 rounded-full bg-black/60 text-white hover:bg-black/90 backdrop-blur-sm transition-all border border-white/10 hover:scale-110 z-10"
             >
@@ -138,23 +146,23 @@ const ClickableShot = ({
 };
 
 const selfOrderShots = [
-  { src: "/assets/saas/restaurant/self-order-home.jpg", label: "Home" },
-  { src: "/assets/saas/restaurant/self-order-menu.jpg", label: "Menu" },
-  { src: "/assets/saas/restaurant/self-order-cart.jpg", label: "Cart" },
-  { src: "/assets/saas/restaurant/self-order-otp.jpg", label: "OTP Verification" },
+  { src: "/assets/projects/tablepro/self-order-home.webp", label: "Home" },
+  { src: "/assets/projects/tablepro/self-order-menu.webp", label: "Menu" },
+  { src: "/assets/projects/tablepro/self-order-cart.webp", label: "Cart" },
+  { src: "/assets/projects/tablepro/self-order-otp.webp", label: "OTP Verification" },
 ];
 
 const platformShots = [
-  { src: "/assets/saas/restaurant/pos-page-ss.png", label: "Point of Sale" },
-  { src: "/assets/saas/restaurant/order-panel-ss-1.png", label: "Billing & Finances" },
-  { src: "/assets/saas/restaurant/booking-page-ss.png", label: "Reservations & Bookings" },
-  { src: "/assets/saas/restaurant/inventory-panel-ss.png", label: "Inventory & Cost Control" },
-  { src: "/assets/saas/restaurant/admin-panel-ss.png", label: "Admin Console & CRM" },
-  { src: "/assets/saas/restaurant/aggregated-panel-ss.png", label: "Central Operations" },
+  { src: "/assets/projects/tablepro/pos.webp", label: "Point of Sale" },
+  { src: "/assets/projects/tablepro/kitchen-display.webp", label: "Billing & Finances" },
+  { src: "/assets/projects/tablepro/booking.webp", label: "Reservations & Bookings" },
+  { src: "/assets/projects/tablepro/inventory.webp", label: "Inventory & Cost Control" },
+  { src: "/assets/projects/tablepro/admin-panel.webp", label: "Admin Console & CRM" },
+  { src: "/assets/projects/tablepro/analytics.webp", label: "Central Operations" },
 ];
 
 const SlideKicker = ({ children }: { children: React.ReactNode }) => (
-  <span className="text-xs sm:text-sm font-medium uppercase tracking-widest text-accent-400">
+  <span className="text-sm font-medium text-accent-400">
     {children}
   </span>
 );
@@ -163,25 +171,25 @@ export const hospitalitySlides: CaseStudySlide[] = [
   {
     key: "intro",
     content: (
-      <div className="flex flex-col items-center justify-center text-center h-full">
+      <div className="flex flex-col items-start justify-center h-full">
         <SlideKicker>Hospitality</SlideKicker>
-        <h3 className="mt-5 sm:mt-4 max-w-2xl text-2xl sm:text-4xl font-normal tracking-tight leading-[1.15]">
+        <h3 className="mt-5 sm:mt-4 max-w-5xl text-balance text-3xl font-medium leading-[1.04] tracking-[-0.035em] sm:text-6xl">
           How we helped our client
           <br />
-         manage <span className="gradient-text-subtle">17K+</span> bookings
+         manage <span className="text-accent-400">19,600+</span> bookings
         </h3>
-        <p className="mt-5 sm:mt-4 max-w-xl text-sm sm:text-base text-neutral-400 leading-relaxed">
+        <p className="mt-5 sm:mt-4 max-w-xl text-base sm:text-lg text-neutral-400 leading-relaxed">
           From manual chaos to fully systemised operations, where customers self-order
           from their phones, all run on one custom platform.
         </p>
-        <div className="mt-8 sm:mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-3">
+        <div className="mt-8 sm:mt-6 flex flex-wrap gap-3">
           {[
             { l: "Service", v: "Custom operations platform" },
-            { l: "Timeline", v: "2 years, ongoing" },
+            { l: "Timeline", v: <Timeline start="2024-07" /> },
             { l: "Industry", v: "Hospitality" },
           ].map((m) => (
-            <div key={m.l} className="glass-card rounded-2xl px-4 py-2.5 text-left">
-              <p className="text-[10px] uppercase tracking-widest text-neutral-500 font-medium">
+            <div key={m.l} className="glass-card rounded-xl px-4 py-2.5 text-left">
+              <p className="text-xs text-neutral-400">
                 {m.l}
               </p>
               <p className="mt-0.5 text-xs sm:text-sm font-medium text-neutral-200">{m.v}</p>
@@ -205,8 +213,8 @@ export const hospitalitySlides: CaseStudySlide[] = [
             { l: "Stage", v: "Started at 2 outlets" },
             { l: "Model", v: "Kiosk-based self-service" },
           ].map((c) => (
-            <div key={c.l} className="glass-card glass-card-hover rounded-3xl p-6 sm:p-5">
-              <p className="text-xs uppercase tracking-widest text-neutral-500 font-medium">
+            <div key={c.l} className="glass-card rounded-xl p-6 sm:p-5">
+              <p className="text-sm text-accent-400">
                 {c.l}
               </p>
               <p className="mt-3 text-sm sm:text-base font-medium text-neutral-200">{c.v}</p>
@@ -224,7 +232,7 @@ export const hospitalitySlides: CaseStudySlide[] = [
         <h3 className="mt-3 text-2xl sm:text-3xl font-normal tracking-tight">
           What was holding them back
         </h3>
-        <p className="mt-3 text-base font-normal text-accent-300">
+        <p className="mt-3 text-base font-normal text-neutral-200">
           Growth = more chaos
         </p>
         <div className="mt-5 sm:mt-4 flex flex-col divide-y divide-white/5">
@@ -235,7 +243,7 @@ export const hospitalitySlides: CaseStudySlide[] = [
             "No centralised control across multiple outlets",
           ].map((t, i) => (
             <div key={t} className="flex items-baseline gap-4 py-3.5 sm:py-2.5">
-              <span className="text-lg font-medium text-accent-400 min-w-[2rem]">
+              <span className="text-lg font-medium tabular-nums text-accent-400 min-w-[2rem]">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="text-sm sm:text-base text-neutral-300">{t}</span>
@@ -260,7 +268,7 @@ export const hospitalitySlides: CaseStudySlide[] = [
             "Daily cash flow and expense tracking",
             "Unified control across all outlets",
           ].map((t) => (
-            <li key={t} className="flex items-start gap-3 glass-card rounded-2xl px-5 py-3.5 sm:py-3">
+            <li key={t} className="flex items-start gap-3 glass-card rounded-xl px-5 py-3.5 sm:py-3">
               <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-400" />
               <span className="text-sm sm:text-base text-neutral-300">{t}</span>
             </li>
@@ -326,38 +334,29 @@ export const hospitalitySlides: CaseStudySlide[] = [
         <h3 className="mt-3 text-2xl sm:text-3xl font-normal tracking-tight">
           Performance metrics
         </h3>
-        <div className="mt-8 sm:mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="mt-8 sm:mt-6 grid grid-cols-2 gap-2 sm:gap-3">
           {[
             { v: "2 → 4", l: "2 new outlets launched in 9 months" },
-            { v: "2x", l: "Monthly revenue doubled (April 2025 → January 2026)" },
+            { v: "2x", l: "Monthly revenue doubled", d: "April 2025 to January 2026" },
             { v: "58%", l: "Net margin sustained" },
-            { v: "37,000+", l: "Orders processed" },
-            { v: "17K+", l: "Reservations handled" },
-            { v: "11,000+", l: "Users" },
+            { v: "40,800+", l: "Orders processed" },
+            { v: "19,600+", l: "Reservations handled" },
+            { v: "11,300+", l: "Users" },
           ].map((s) => (
             <div
               key={s.l}
-              className="glass-card glass-card-hover rounded-2xl p-5 sm:p-4 text-center flex flex-col items-center justify-center"
+              className="glass-card rounded-2xl px-1 py-3.5 sm:p-4 text-center text-balance flex flex-col items-center justify-start"
             >
-              <p className="font-medium tracking-tight text-2xl sm:text-3xl gradient-text-subtle">
+              <p className="font-medium tracking-tight text-2xl sm:text-3xl text-accent-400 tabular-nums">
                 {s.v}
               </p>
               <p className="mt-1.5 text-xs sm:text-sm text-neutral-400">{s.l}</p>
+              {s.d && <p className="text-[11px] leading-4 tracking-tight sm:text-sm sm:tracking-normal text-neutral-400">{s.d}</p>}
             </div>
           ))}
-        </div>
-        <div className="mt-8 sm:mt-6 flex justify-center">
-          <Link href="/contact">
-            <button className="btn-premium group inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm sm:text-base font-semibold text-white">
-                  <span>Build something like this</span>
-                  <span className="ml-2 flex items-center justify-center transition-transform duration-200 group-hover:translate-x-1">
-                    <ArrowRight className="w-4 h-4" />
-                  </span>
-                </button>
-          </Link>
         </div>
       </div>
     ),
   },
+  ctaSlide,
 ];
-

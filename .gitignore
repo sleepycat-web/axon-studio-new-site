@@ -39,3 +39,7 @@ next-env.d.ts
 details.md
 
 .vercel
+
+# pages used to build the portfolio screenshots
+/design/*
+/design/axon-brand-sheet.html

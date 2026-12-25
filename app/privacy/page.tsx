@@ -6,7 +6,7 @@ import { ArrowLeft } from "lucide-react";
 export default function Page() {
   return (
     <div className="bg-neutral-950 text-white">
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-start">
+      <div className="site-container py-6 flex items-center justify-start">
         <Link 
           href="/" 
           className="inline-flex items-center justify-center p-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-neutral-400 hover:text-white transition-all duration-200"
@@ -40,7 +40,7 @@ export default function Page() {
           </p>
           <ul className="list-inside list-disc space-y-4">
             <li>
-              Information you provide: When you sign up for our newsletter,log in to our platforms including TablePro and Aurea, or use our services, we may collect your name, email address, and phone number.
+              Information you provide: When you log in to our platforms including TablePro and Aurea, or use our services, we may collect your name, email address, and phone number.
             </li>
             <li>
               Usage data: We may collect data about how you use our website,
@@ -67,7 +67,7 @@ export default function Page() {
             </li>
             <li>
               Communication: We may use your email address or contact details to
-              send you important updates, newsletters, and promotional content.
+              send you important updates and promotional content.
               You can opt-out of these communications at any time.
             </li>
             <li>
@@ -91,8 +91,8 @@ export default function Page() {
           </h2>
           <p className="mb-4">
             If you have any questions or concerns about our Privacy Policy or
-            our services, please contact us at
-            <a href="mailto:info@axonstudio.in"> info@axonstudio.in</a>
+            our services, please reach us through{" "}
+            <Link href="/contact" className="underline underline-offset-4">our contact page</Link>
           </p>
         </div>
       </div>
