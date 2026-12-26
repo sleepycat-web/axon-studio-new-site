@@ -23,14 +23,13 @@ const testimonials: Testimonial[] = [
     message:
       "We were able to draw in the right audience and improve our online visibility thanks to Axon Studio's SEO work. Real results, a well-defined plan and seamless execution.",
   },
-  // Hidden for now: no quote from Ask Insights yet, so the card says what we built.
-  // When the quote arrives, put it in `message` and delete `project`.
-  // {
-  //   name: "Ask Insights",
-  //   description: "HR & OB Consultancy, United Kingdom",
-  //   image: "/assets/logos/clients/ask-insights.webp",
-  //   project: "We designed and built the website for Ask Insights, an HR and organisational behaviour consultancy in the United Kingdom",
-  // },
+  {
+    name: "Ask Insights",
+    description: "HR & OB Consultancy, United Kingdom",
+    image: "/assets/logos/clients/ask-insights.webp",
+    message:
+      "Axon Studio delivered an outstanding project with modern design, seamless functionality, and excellent attention to detail. Communication was clear, timelines met, and results exceeded expectations. Highly recommended professionals.",
+  },
   {
     name: "Blackmont Consulting",
     description: "Consulting Firm, Global",
