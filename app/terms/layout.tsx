@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/constants/seo";
-import "@fortawesome/fontawesome-svg-core/styles.css";
-import { config } from "@fortawesome/fontawesome-svg-core";
-config.autoAddCss = false;
 
 export const metadata: Metadata = pageMetadata({
   title: "Terms and Conditions | Axon Studio",
